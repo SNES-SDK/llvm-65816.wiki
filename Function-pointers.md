@@ -15,6 +15,8 @@ This becomes:
     lda #(^some_func << 8) | >some_func
     sta some_global_fp+2
 
+    ; some_global_fp is now (some_func << 8) | $5C
+
     ; some_global_fp();
     jsl some_global_fp
 
