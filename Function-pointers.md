@@ -1,32 +1,13 @@
-Function pointers must point to functions with the farcall calling convention.
+Function pointers are 32-bit and must point a function declared with the farcall calling convention. The least significant byte of a function pointer is always 0x5C, which is a `JML foo` opcode. The other three bytes are the address in little-endian format.
 
-## Local function pointers
-For this we'd have five bytes in global RAM. The first byte is always 0x5C (JML foo), and the rest is the address. Like this:
-
-    _$Trampoline:
-            .res 1                              ; always $5C (JML foo)
-    _$TrampolineAddrL:
-            .res 2
-    _$TrampolineAddrH:
-            .res 2
-
-Then to do `some_fp()`, where some_fp is a local `void (*foo)()`, assuming 16-bit mode:
-
-    lda     some_fp
-    sta.l   _$TrampolineAddrL
-    lda     some_fp+2
-    sta.l   _$TrampolineAddrH
-    jsl     _$Trampoline
-
-
-## Global function pointers
-
-Here we get a little wilder: the function pointer _itself_ is a trampoline. The least significant byte is a JML instruction and the rest is the function address.
+This makes every function pointer into a farcall function. If the function pointer is global, it can be called directly just like a function. For example, assuming there's a global `void (*some_global_fp)()`:
 
     some_global_fp = some_func;
     some_global_fp();
 
-This becomes (assuming 16-bit mode):
+This becomes:
+
+    ; assume accumulator is in 16-bit mode
 
     ; some_global_fp = some_func;
     lda #(<some_func << 8) | $5c            ; $5C = JML foo
@@ -37,4 +18,4 @@ This becomes (assuming 16-bit mode):
     ; some_global_fp();
     jsl some_global_fp
 
-So, as far as the compiler is concerned, there is no difference between calling a global function pointer and calling an ordinary farcall function.
+If the function pointer is a local variable or parameter, we have to do a little bit more work, because you can't directly JSL to an address on the direct page or the stack. We solve this problem by simply having a global function pointer called `_$Trampoline` to use as scratch space. To call the local function pointer, we move it into `_$Trampoline` and call it the same way as above.
