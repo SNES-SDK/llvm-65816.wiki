@@ -30,7 +30,7 @@ Caller:
 
 Initially we will only implement farcall, since nearcall is essentially an optimization.
 
-In the rare case that a function takes no parameters and has no locals, the stack frame can be omitted. This can be very useful for, say, an ISR where timing is critical.
+In the rare case that a function takes no parameters, has no locals, and requires no temporaries, the stack frame can be omitted. This can be very useful for, say, an ISR where timing is critical. (Such an ISR might have only inline ASM as its body, or something trivial like a register poke.)
 
 
 ## Carry flag for boolean result?
