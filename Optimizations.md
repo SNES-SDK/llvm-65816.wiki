@@ -9,7 +9,7 @@
 
 * The direct page is faster when aligned to a 256-byte boundary, so we might want a compiler switch to always increment/decrement the stack by 256.
   * But be careful: common subexpression elimination can possibly create large call stacks if it moves subexpressions to subroutines!
-* "LDA foo; INC A; INC A; STA foo" is faster than "INC foo; INC foo" in 16-bit mode.
+* `lda foo; inc a; inc a; sta foo` is faster than `inc foo; inc foo` in 16-bit mode.
 * Use the PEA instruction to push 16-bit immediates on the stack. (The value is always 16-bit regardless of the M flag.)
 * Use the PEI instruction to push 16-bit local variables onto the stack. (Same caveat.)
 * Some optimization tricks here: http://6502org.wikidot.com/software
