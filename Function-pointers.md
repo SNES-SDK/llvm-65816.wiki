@@ -18,4 +18,6 @@ This becomes:
     ; some_global_fp();
     jsl some_global_fp
 
+We say that the function pointer is a trampoline, because execution bounces into it (the JSL) and right back out of it (the JML inside the pointer).
+
 If the function pointer is a local variable or parameter, we have to do a little bit more work, because you can't directly JSL to an address on the direct page or the stack. We solve this problem by simply having a global function pointer called `_$Trampoline` to use as scratch space. To call the local function pointer, we move it into `_$Trampoline` and call it the same way as above.
