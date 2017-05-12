@@ -82,4 +82,4 @@ On the off chance the caller does need the boolean result as a register, it can 
     lda #0
     rol
 
-And if we need to do the reverse, converting a boolean variable into a flag, we simply `cmp #1`.
+And if we need to do the reverse, converting a boolean variable into the carry flag, we simply `cmp #1`.
