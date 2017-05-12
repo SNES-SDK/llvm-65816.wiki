@@ -1,6 +1,6 @@
 Function pointers are 32-bit and must point a function declared with the farcall calling convention. The least significant byte of a function pointer is always 0x5C, which is a `JML foo` opcode. The other three bytes are the address in little-endian format.
 
-This makes every function pointer into a farcall function. If the function pointer is global, it can be called directly just like a function. For example, assuming there's a global `void (*some_global_fp)()`:
+This makes every function pointer into a farcall function. If the function pointer is global or static, it can be called directly just like a function. For example, assuming there's a global `void (*some_global_fp)()`:
 
     some_global_fp = some_func;
     some_global_fp();
