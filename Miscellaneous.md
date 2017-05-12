@@ -1,1 +1,1 @@
-* We need to figure out how we're going to represent NULL pointers and ensure that nothing ever goes at this address. We could possibly mandate that the linker not put anything at $000000 (at least, not anything used by a C program).
+* We need to figure out how we're going to represent NULL pointers and ensure that nothing visible from C ever goes at this address. We could possibly mandate that the linker not put anything at $000000 (at least, not anything used by a C program).
