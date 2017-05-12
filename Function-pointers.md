@@ -1,6 +1,6 @@
 Function pointers must point to functions with the farcall calling convention.
 
-# Local function pointers
+## Local function pointers
 For this we'd have five bytes in global RAM. The first byte is always 0x5C (JML foo), and the rest is the address. Like this:
 
     _$Trampoline:
@@ -19,7 +19,7 @@ Then to do `some_fp()`, where some_fp is a local `void (*foo)()`, assuming 16-bi
     jsl     _$Trampoline
 
 
-# Global function pointers
+## Global function pointers
 
 Here we get a little wilder: the function pointer _itself_ is a trampoline. The least significant byte is a JML instruction and the rest is the function address.
 
