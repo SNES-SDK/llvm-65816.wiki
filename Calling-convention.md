@@ -1,15 +1,19 @@
 Functions are free to clobber X and Y.
 
 On function entry:
-  * The M flag is cleared (16-bit accumulator), since this will be necessary for the SP decrement.
-  * DP is pushed
-  * SP is decremented by the size necessary to hold the stack frame
-  * SP is transferred to DP
-  * (farcall only) sets DB to PB (can be omitted if no 16-bit absolute addressing is used *and* no near calls are made)
+  * (SNES ISR only) JML to the next instruction to run as FastROM
+  * Clear the M and X flag (set full 16-bit mode), since this will be necessary for the SP decrement, and, in ISRs, the register pushes.
+  * (ISR only) Push the A, X, and Y registers. Pushes can be omitted for registers not used in the function if there are no function calls.
+  * Push DP
+  * Decrement SP by the size necessary to hold the stack frame
+  * Trasfer SP to DP
+  * (farcall only) Set DB to PB. Ccan be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
 
 On function exit:
-  * DP is transferred to SP and DP is popped
-  * uses RTS for nearcall, RTL for farcall
+  * Transfer DP to SP
+  * Pop DP
+  * (ISR only) The Y, X, and A registers are popped as necessary.
+  * Return using RTS for nearcall, RTL for farcall
 
 Return value:
   * Integers:
@@ -20,11 +24,13 @@ Return value:
     * Same as above for now, but see "Carry flag for boolean result?" below
 
 Caller:
-  * pushes arguments on the stack, right to left
-  * calls the function using JSR for nearcall and JSL for farcall
-  * (farcall only) sets DB to PB (can be omitted if caller is farcall and uses no 16-bit addressing before RTL)
+  * Push arguments on the stack, right to left
+  * Call the function using JSR for nearcall and JSL for farcall
+  * (farcall only) Set DB to PB (can be omitted if caller is farcall and uses no 16-bit addressing before RTL)
 
 Initially we will only implement farcall, since nearcall is essentially an optimization.
+
+In the rare case that a function takes no parameters and has no locals, the stack frame can be omitted. This can be very useful for, say, an ISR where timing is critical.
 
 
 ## Carry flag for boolean result?
