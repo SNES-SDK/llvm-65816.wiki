@@ -8,3 +8,13 @@ Anything in this section is subject to change at any time. If you have an idea, 
 * [[Large and dynamic local arrays]]
 * [[Optimizations]]
 * [[Miscellaneous]]
+
+## Some useful links
+
+Other 65816 compilers:
+* [WDCTools](http://wdc65xx.com/WDCTools)
+* [TCC-65816](https://github.com/conleon/snes-sdk)
+
+Documentation:
+* [WDC documentation](http://westerndesigncenter.com/wdc/documentation/w65c816s.pdf)
+* [WDC documentation errata](http://6502org.wikidot.com/errata-datasheets-w65c816s) (for an older version than the above)
