@@ -15,8 +15,7 @@ Return value:
     * Highest 16 bits stored in X
     * M flag is set if the return type is 8-bit, clear otherwise
   * Booleans:
-    * Carry flag is set for true, clear for false. See the rationale section below.
-    * M flag is undefined, on the assumption that the caller has a better idea of what size it should be for whatever code follows
+    * Same as above for now, but see "Carry flag for boolean result?" below
 
 Two variants, nearcall and farcall:
   * nearcall uses JSR/RTS
@@ -28,9 +27,13 @@ Two variants, nearcall and farcall:
 Initially we will only implement farcall, since nearcall is essentially an optimization.
 
 
-## Rationale for carry flag for boolean result
+## Carry flag for boolean result?
 
-It's more likely that the caller will check the result in an if statement or even ignore it than to stuff it into a variable, so checking the return value is faster; no comparison is necessary.
+**Note:** This greatly complicates things and we'd be better off treating boolean return values the same way as everything else for now. But this is an optimization to consider for the future.
+
+Rationale: It's more likely that the caller will check the result in an if statement or even ignore it than to stuff it into a variable, so checking the return value is faster; no comparison is necessary.
+
+Note: The M flag is undefined on function exit; the caller is expected to know what it should be set to afterward.
 
 Examples (function epilogues omitted for brevity):
 
@@ -78,3 +81,5 @@ On the off chance the caller does need the boolean result as a register, it can 
     rep #$20                ; or sep, as appropriate for whatever code follows
     lda #0
     rol
+
+And if we need to do the reverse, converting a boolean variable into a flag, we simply `cmp #1`.
