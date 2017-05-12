@@ -5,9 +5,11 @@ On function entry:
   * DP is pushed
   * SP is decremented by the size necessary to hold the stack frame
   * SP is transferred to DP
+  * (farcall only) sets DB to PB (can be omitted if no 16-bit absolute addressing is used *and* no near calls are made)
 
 On function exit:
   * DP is transferred to SP and DP is popped
+  * uses RTS for nearcall, RTL for farcall
 
 Return value:
   * Integers:
@@ -17,12 +19,10 @@ Return value:
   * Booleans:
     * Same as above for now, but see "Carry flag for boolean result?" below
 
-Two variants, nearcall and farcall:
-  * nearcall uses JSR/RTS
-  * farcall:
-    * uses JSL/RTL
-    * callee sets DB to PB on entry (can be omitted if no 16-bit absolute addressing is used *and* no near calls are made)
-    * caller sets DB to PB after exit (can be omitted if caller is farcall and uses no 16-bit addressing before RTL)
+Caller:
+  * pushes arguments on the stack, right to left
+  * calls the function using JSR for nearcall and JSL for farcall
+  * (farcall only) sets DB to PB (can be omitted if caller is farcall and uses no 16-bit addressing before RTL)
 
 Initially we will only implement farcall, since nearcall is essentially an optimization.
 
