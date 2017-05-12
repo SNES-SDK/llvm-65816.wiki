@@ -28,7 +28,7 @@ Two variants, nearcall and farcall:
 Initially we will only implement farcall, since nearcall is essentially an optimization.
 
 
-## Rationale for zero flag for boolean result
+## Rationale for carry flag for boolean result
 
 It's more likely that the caller will check the result in an if statement or even ignore it than to stuff it into a variable, so checking the return value is faster; no comparison is necessary.
 
