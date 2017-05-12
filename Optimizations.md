@@ -1,7 +1,7 @@
 ## Bitwise operations
 
 * XBA can be used to shift or rotate by 8 bits.
-* Shifting left e.g. 14 bits is the same as rotating right 2 bits.
+* Shifting left e.g. 14 bits is the same as rotating right 2 bits and masking off the other bits.
 * `if((foo & mask) == (bar & mask))` can be optimized to `if((foo ^ bar) & mask)` (maybe LLVM does this already?)
 * TRB and TSB are faster than using AND and OR for local and near global variables.
 
