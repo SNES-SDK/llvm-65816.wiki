@@ -18,3 +18,6 @@ Other 65816 compilers:
 Documentation:
 * [WDC documentation](http://westerndesigncenter.com/wdc/documentation/w65c816s.pdf)
 * [WDC documentation errata](http://6502org.wikidot.com/errata-datasheets-w65c816s) (for an older version than the above)
+
+Candidate libc implementations:
+* [newlib](http://www.sourceware.org/newlib/)
