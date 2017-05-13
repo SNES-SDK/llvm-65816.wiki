@@ -44,6 +44,7 @@ For example, say function `foo` calls some function `void bar(int, int, int, int
 
 Advantages:
   * Arguments can be constructed directly in their proper place on the stack for the next function call, instead of being constructed in a temporary that must be pushed again.
+  * Eliminates the need to pop arguments off the stack after function calls.
 
 Disadvantages:
   * If a function has a function call with a very large argument list, the stack space for that list must be reserved for the duration of the whole function.
