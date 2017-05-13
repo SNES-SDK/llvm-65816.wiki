@@ -14,7 +14,7 @@ On function exit:
   * Clear X flag if for some reason it might not be clear.
   * Transfer DP to SP
   * Pop DP
-  * (ISR only) The Y, X, and A registers are popped as necessary.
+  * (ISR only) The M and X flags are cleared and the Y, X, and A registers are popped as necessary.
   * Return using RTS for nearcall, RTL for farcall
 
 Return value:
