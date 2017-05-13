@@ -34,6 +34,26 @@ Initially we will only implement farcall, since nearcall is essentially an optim
 In the rare case that a function takes no parameters, has no locals, and requires no temporaries, the stack frame can be omitted. This can be very useful for, say, an ISR where timing is critical. (Such an ISR might have only inline ASM as its body, or something trivial like a register poke.)
 
 
+## Overlapping stack frame optimization
+
+This is an optimization to consider for the future; we're not gonna bother with it at first.
+
+Space can be reserved on the stack frame in advance for passing arguments to callees instead of pushing them on the stack. The callee does not need to be aware of whether this optimization is being used; It Just Works(TM).
+
+For example, say function `foo` calls some function `void bar(int, int, int, int)`. `foo` will reserve space for four ints at the end of its stack frame, instead of pushing them before calling `bar`.
+
+Advantages:
+  * Arguments can be constructed directly in their proper place on the stack for the next function call, instead of being constructed in a temporary that must be pushed again.
+
+Disadvantages:
+  * If a function has a function call with a very large argument list, the stack space for that list must be reserved for the duration of the whole function.
+  * Might be too complex or difficult to implement.
+
+Other:
+  * This optimization is not possible in functions that allocate arrays below the stack frame, but those are exceedingly rare anyway.
+  * The optimization may have to be implemented partially (or not at all) if the stack frame would be too big with it but small enough without it.
+
+
 ## Carry flag for boolean result?
 
 **Note:** This greatly complicates things and we'd be better off treating boolean return values the same way as everything else for now. But this is an optimization to consider for the future.
