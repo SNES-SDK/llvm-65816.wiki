@@ -1,9 +1,35 @@
+Any coding tricks for producing fast code go here.
+
 ## Bitwise operations
 
 * XBA can be used to shift or rotate by 8 bits.
 * Shifting left e.g. 14 bits is the same as rotating right 2 bits and masking off the other bits.
 * `if((foo & mask) == (bar & mask))` can be optimized to `if((foo ^ bar) & mask)` (maybe LLVM does this already?)
 * TRB and TSB are faster than using AND and OR for local and near global variables.
+
+### Sign extension
+
+Here we assume M starts in 8-bit mode.
+
+            ; Fast way to sign-extend
+            rep     #$20                        ; 16-bit M
+            and     #$00ff
+            bit     #$0080
+            beq     @positive
+            ora     #$ff00
+    @positive:
+
+            ; Small way to sign-extend
+            asl                                 ; Put sign bit in carry flag
+            ror
+            xba
+            lda     #0
+            bcc     @positive
+            dec     a
+    @positive:
+            xba
+            rep     #$20
+
 
 ## Miscellaneous
 
