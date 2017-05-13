@@ -15,7 +15,7 @@ On function exit:
   * Transfer DP to SP
   * Pop DP
   * (ISR only) The M and X flags are cleared and the DB, Y, X, and A registers are popped as necessary.
-  * Return using RTS for nearcall, RTL for farcall
+  * Return using RTS for nearcall, RTL for farcall, RTI for ISR
 
 Return value:
   * Integers:
