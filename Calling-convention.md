@@ -6,10 +6,11 @@ On function entry:
   * (ISR only) Push the A, X, and Y registers. Pushes can be omitted for registers not used in the function if there are no function calls.
   * Push DP
   * Decrement SP by the size necessary to hold the stack frame
-  * Trasfer SP to DP
-  * (farcall only) Set DB to PB. Ccan be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
+  * Transfer SP to DP
+  * (farcall only) Set DB to PB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
 
 On function exit:
+  * Clear X flag if for some reason it might not be clear.
   * Transfer DP to SP
   * Pop DP
   * (ISR only) The Y, X, and A registers are popped as necessary.
