@@ -7,7 +7,8 @@ On function entry:
   * Push DP
   * Decrement SP by the size necessary to hold the stack frame
   * Transfer SP to DP
-  * (farcall only) Set DB to PB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
+  * (ISR only) Push DB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
+  * (farcall/ISR only) Set DB to PB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
 
 On function exit:
   * Clear X flag if for some reason it might not be clear.
