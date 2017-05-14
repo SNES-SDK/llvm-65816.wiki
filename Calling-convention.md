@@ -1,7 +1,7 @@
 Functions are free to clobber X and Y.
 
 On function entry:
-  * (SNES ISR only) JML to the next instruction to run as FastROM
+  * (FastROM ISR only) JML to the next instruction.
   * Clear the M and X flag (set full 16-bit mode), since this will be necessary for the SP decrement, and, in ISRs, the register pushes.
   * (ISR only) Push the A, X, and Y registers. Pushes can be omitted for registers not used in the function if there are no function calls.
   * Push DP
@@ -34,6 +34,13 @@ Initially we will only implement farcall, since nearcall is essentially an optim
 
 In the rare case that a function takes no parameters, has no locals, and requires no temporaries, the stack frame can be omitted. This can be very useful for, say, an ISR where timing is critical. (Such an ISR might have only inline ASM as its body, or something trivial like a register poke.)
 
+## FastROM ISRs
+
+This section is only relevant for the SNES architecture.
+
+An ISR can be declared as SlowROM or FastROM. SlowROM does nothing special. FastROM ISRs behave exactly like SlowROM ISRs, except a JML to the next instruction is added to the function prologue. This is because SNES ISRs are always executed in SlowROM space, so the JML will transfer execution to the FastROM mirror.
+
+When the SNES arch is specified, ISRs are FastROM by default. To override this behavior, an ISR can be declared SlowROM instead. This is useful if the ISR's body is *extremely* small (only a couple of instructions) and the JML does not result in overall faster code.
 
 ## Overlapping stack frame optimization
 
