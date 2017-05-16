@@ -25,6 +25,7 @@ Other 65816 compilers:
 
 LLVM documentation:
 * ["Building an LLVM Backend" presentation slides](http://llvm.org/devmtg/2014-04/PDFs/Talks/Building%20an%20LLVM%20backend.pdf)
+* [Life of an Instruction in LLVM](http://eli.thegreenplace.net/2012/11/24/life-of-an-instruction-in-llvm)
 
 Candidate libc implementations:
 * [newlib](http://www.sourceware.org/newlib/)
