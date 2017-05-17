@@ -24,6 +24,8 @@ Return value:
     * M flag is set if the return type is 8-bit, clear otherwise
   * Booleans:
     * Same as above for now, but see "Carry flag for boolean result?" below
+  * void:
+    * M flag is undefined
 
 Caller:
   * Push arguments on the stack, right to left
