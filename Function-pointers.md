@@ -28,7 +28,7 @@ If the function pointer is a local variable or parameter, we have to do a little
 
 ## A safer way to call a local function pointer
 
-This avoids race conditions and avoids the need for a global trampoline variable, but it's a little bigger and slower. We'll assume the pointer is in the same format as a global function pointer:
+This avoids race conditions and avoids the need for a global trampoline variable, but it's just a little bit bigger and slower. We'll assume the pointer is in the same format as a global function pointer:
 
             ; We assume the index registers are in 16-bit mode
             ; Put our return address on the stack
