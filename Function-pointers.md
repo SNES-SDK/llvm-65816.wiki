@@ -22,7 +22,7 @@ This becomes:
 
 We say that the function pointer is a trampoline, because execution bounces into it (the JSL) and right back out of it (the JML inside the pointer).
 
-If the function pointer is a local variable or parameter, we have to do a little bit more work, because you can't directly JSL to an address on the direct page or the stack. We solve this problem by simply having a global function pointer called `_$trampoline` to use as scratch space. To call the local function pointer, we move it into `_$trampoline` and call it the same way as above.
+If the function pointer is a local variable or parameter, or if it's accessed through a pointer, we have to do a little bit more work, because you can't directly JSL to an address on the direct page, on the stack, or in an array. We solve this problem by simply having a global function pointer called `_$trampoline` to use as scratch space. To call the local function pointer, we move it into `_$trampoline` and call it the same way as above.
 
 **NB:** We should have a separate version of `_$trampoline` for each ISR that calls a function pointer, since it's at least theoretically possible for an interrupt to trigger in between setting `_$trampoline` and calling the function. It's about the chance of getting struck by lightning, but a race condition is a race condition...
 
@@ -48,3 +48,20 @@ This avoids race conditions and avoids the need for a global trampoline variable
     @lbl:
 
 We can save two bytes and a few cycles if we require local function pointers to have their low 16 bits predecremented. Then the LDX, DEX, PHX dance becomes a simple PEI. This would mean we decrement the address when assigning from a global function pointer to a local one and increment it when doing vice versa; the thinking here is function pointers are called more often than they're assigned, so calling needs to be the more efficient operation.
+
+## Pointers in structs and classes
+
+Function pointers in structs can be either global or local, depending on whether the struct itself is global or local and whether it is accessed through a pointer (in which case the local method of calling it must be used).
+
+Vtables are always accessed through a pointer. For example, the second line of this:
+
+    MyClass &my_object = getMyObject();
+    my_object.foo(42);
+
+essentially becomes something like this:
+
+    my_object->vtable[3](my_object, 42);
+
+(If we know for sure that my_object is an instance of MyClass and not a subclass, we skip the vtable and call MyClass::foo directly.)
+
+Because of this, we might store function pointers in a vtable in a format that's more useful than the global pointer format.
