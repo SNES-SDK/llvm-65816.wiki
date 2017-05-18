@@ -33,7 +33,7 @@ This avoids race conditions and avoids the need for a global trampoline variable
             ; We assume the index registers are in 16-bit mode
             ; Put our return address on the stack
             phk
-            per     @lbl - 1
+            pea     @lbl - 1
 
             ; Put the address of the function we're calling on the stack
             sep     #$20                        ; 8-bit accumulator
@@ -46,3 +46,5 @@ This avoids race conditions and avoids the need for a global trampoline variable
             ; Jump to the address we just pushed on the stack
             rtl
     @lbl:
+
+We can save two bytes and a few cycles if we require local function pointers to have their low 16 bits predecremented. Then the LDX, DEX, PHX dance becomes a simple PEI. This would mean we decrement the address when assigning from a global function pointer to a local one and increment it when doing vice versa; the thinking here is function pointers are called more often than they're assigned, so calling needs to be the more efficient operation.
