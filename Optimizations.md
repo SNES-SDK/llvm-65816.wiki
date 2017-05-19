@@ -33,10 +33,28 @@ Here we assume M starts in 8-bit mode.
             rep     #$20
 
 
+## Direct page alignment
+
+The direct page is faster when aligned to a 256-byte boundary, so we could have a compiler switch to always increment/decrement the stack by 256.
+
+Benefits:
+  * Direct page accesses become a cycle faster than absolute addressing again.
+  * Functions automagically pop their arguments off the stack when they clean up their stack frames.
+    * But the overlapping stack frames optimization (which is incompatible with this) makes that usually unnecessary anyway.
+
+Disadvantages:
+  * Huge stack usage! 4 KB of stack only gets us a maximum call depth of 16, though that may be plenty for software that doesn't use recursion.
+  * Common subexpression elimination can create large call stacks if it moves subexpressions to subroutines, so these optimizations might not play well together.
+  * We can't use the overlapping stack frames optimization. This would probably significantly reduce our gains, since we have to explicitly push things onto the stack before calling a function.
+  * This optimization is incompatible with dynamic stack allocation.
+
+Other:
+  * Tail call optimization would help take the edge off.
+
+It's looking like this idea isn't even worth bothering with, but I'm documenting it to explain why not, and also in case there might be a way to make it work.
+
 ## Miscellaneous
 
-* The direct page is faster when aligned to a 256-byte boundary, so we might want a compiler switch to always increment/decrement the stack by 256.
-  * But be careful: common subexpression elimination can possibly create large call stacks if it moves subexpressions to subroutines!
 * `lda foo; inc a; inc a; sta foo` is faster than `inc foo; inc foo` in 16-bit mode.
 * Use the PEA instruction to push 16-bit immediates on the stack. (The value is always 16-bit regardless of the M flag.)
 * Use the PEI instruction to push 16-bit local variables onto the stack. (Same caveat.)
