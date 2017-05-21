@@ -2,7 +2,7 @@
 
 We may need to fork ld65 to make it fold identical functions that occur in the same bank (or maybe even different banks if the functions are farcall). This would be vital for supporting C++ templates, as well as inline functions that for whatever reason don't get inlined. The same would be useful for merging constant strings and the like, and even vtables (which probably get emitted in every module when all virtual functions are inlined).
 
-We can do this by hashing each object (function or whatever), then comparing the objects whenever the hashes match. If they're identical, they can be folded. Another possible way to do it is to introduce COMDAT sections, as is the usual way this is done for other systems, where multiple COMDAT sections with the same name are discarded whether the contents are identical or not.
+We can do this by hashing each object (function or whatever), then comparing the objects whenever the hashes match. If they're identical, they can be folded. Another possible way to do it is to introduce COMDAT sections, as is the usual way this is done for other systems, where COMDAT sections with the same name as a previously processed COMDAT section are discarded whether the contents are identical or not.
 
 ## Other
 
