@@ -2,7 +2,7 @@
 
 We may need to fork ld65 to make it fold identical functions that occur in the same bank (or maybe even different banks if the functions are farcall). This would be vital for supporting C++ templates. The same would be useful for merging constant strings and the like.
 
-We can do this by hashing each object (function or whatever), then comparing the objects whenever there's a hash collision. If they're identical, they can be folded.
+We can do this by hashing each object (function or whatever), then comparing the objects whenever the hashes match. If they're identical, they can be folded.
 
 ## Other
 
