@@ -1,3 +1,10 @@
+## Linker folding
+
+We may need to fork ld65 to make it fold identical functions that occur in the same bank (or maybe even different banks if the functions are farcall). This would be vital for supporting C++ templates. The same would be useful for merging constant strings and the like.
+
+We can do this by hashing each object (function or whatever), then comparing the objects whenever there's a hash collision. If they're identical, they can be folded.
+
+## Other
+
 * We need to figure out how we're going to represent NULL pointers and ensure that nothing visible from C ever goes at this address. We could possibly mandate that the linker not put anything at $000000 (at least, not anything used by a C program).
 * The C standard specifies that all uninitialized global and static variables (variables with static storage duration) are initialized to zero at program start. That works fine for main RAM (crt0 can simply zero it out), but the assumption that an uninitialized global or static variable is zero does *not* hold for SRAM. We want to make sure the optimizer understands this and does not aggressively replace reads from uninitialized SRAM with zero constants, nor consider reading from uninitialized SRAM undefined behavior. Chances are the compiler already does the Right Thing by default; we just want to make sure.
-* To support C++ templates, we'd need to fork ld65 to make it merge identical functions that occur in the same segment. We might also need this to merge duplicate inline functions that weren't inlined. Also, we'd want to merge identical string constants if it doesn't do so already.
