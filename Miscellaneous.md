@@ -1,6 +1,6 @@
 ## Linker folding
 
-We may need to fork ld65 to make it fold identical functions that occur in the same bank (or maybe even different banks if the functions are farcall). This would be vital for supporting C++ templates, as well as inline functions that for whatever reason don't get inlined. The same would be useful for merging constant strings and the like.
+We may need to fork ld65 to make it fold identical functions that occur in the same bank (or maybe even different banks if the functions are farcall). This would be vital for supporting C++ templates, as well as inline functions that for whatever reason don't get inlined. The same would be useful for merging constant strings and the like, and even vtables (which probably get emitted in every module when all virtual functions are inlined).
 
 We can do this by hashing each object (function or whatever), then comparing the objects whenever the hashes match. If they're identical, they can be folded.
 
