@@ -61,3 +61,4 @@ It's looking like this idea isn't even worth bothering with, but I'm documenting
 * Use the PEI instruction to push 16-bit local variables onto the stack. (Same caveat.)
 * Some optimization tricks here: http://6502org.wikidot.com/software
 * It's generally faster to call the first function in a vtable than any of the other functions (since Y is likely to already be 0 after getting the vtable pointer). That's unlikely to be the destructor, so we might want to make sure the destructor is *not* the first entry in the vtable if there are other virtual members.
+* A fast way to dereference a near pointer is to just stuff it in X or Y and do `lda $0000,x`.
