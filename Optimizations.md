@@ -8,6 +8,7 @@ Any coding tricks for producing fast code go here.
 * TRB and TSB are faster than using AND and OR for local and near global variables.
 * You can check the two highest bits of a variable using `BIT foo` and checking the N and/or V flags. BIT doesn't support long addressing, but `LDA foo` (or LDX or LDY) can still be used to check the high bit via the N flag at the expense of clobbering a register.
   * With these tricks, only the most significant byte needs to be checked unless the variable is marked volatile (in which case it may be an MMIO operation and the full value should be read). This means, for instance, when checking a non-volatile word, we may not have to change the M flag, though it may be advantageous to do so anyway if it's followed by 8-bit code.
+* `(some_chars[i+1] << 8) | some_chars[i]` and `(some_chars[i+1] << 8) + some_chars[i]` should both resolve into simple 16-bit reads. `(some_chars[i] << 8) | some_chars[i+1]` should be a 16-bit read followed by XBA.
 
 ### Sign extension
 
