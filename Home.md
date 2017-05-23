@@ -15,7 +15,7 @@ Anything in this section is subject to change at any time. If you have an idea, 
 ## Some useful links
 
 Other 65816 compilers:
-* [WDCTools](http://wdc65xx.com/WDCTools)
+* [WDCTools](http://wdc65xx.com/WDCTools) (**BACK UP YOUR SYSTEM PATH VARIABLE BEFORE INSTALLING**)
 * [TCC-65816](https://github.com/conleon/snes-sdk)
 * [LCC-65816](http://www.6502.org/tools/lang/)
 
