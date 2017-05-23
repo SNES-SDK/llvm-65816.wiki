@@ -22,6 +22,7 @@ Other 65816 compilers:
 65816 documentation:
 * [WDC documentation](http://westerndesigncenter.com/wdc/documentation/w65c816s.pdf)
 * [WDC documentation errata](http://6502org.wikidot.com/errata-datasheets-w65c816s) (for an older version than the above)
+* [WDC816 compiler documentation](http://www.westerndesigncenter.com/wdc/documentation/816cc.pdf) (useful for comparison)
 
 LLVM documentation:
 * ["Building an LLVM Backend" presentation slides](http://llvm.org/devmtg/2014-04/PDFs/Talks/Building%20an%20LLVM%20backend.pdf)
