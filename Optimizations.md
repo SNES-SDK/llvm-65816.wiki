@@ -83,12 +83,22 @@ Suppose we have this function, and both pointers are far pointers, and we limit 
 
 (This is not quite the same as strcpy because strcpy returns a `char *`. We're returning void for the sake of example.)
 
-It's cheaper to increment an index register than a pointer, so the loop should compile to:
+It's cheaper to increment an index register than a pointer, so the loop should ideally compile to:
 
-            ldy #0
+            ldy #-1
     @loop:
-            lda [src_ptr],y
-            sta [dst_ptr],y
+            iny
+            lda [src],y
+            sta [dest],y
+            bne @loop
+
+Incidentally, if the pointers are near pointers instead of far pointers, nothing special is necessary, since we already use the index registers as our pointers:
+
+            ldx src
+            ldy dest
+    @loop:
+            lda $0000,x
+            sta $0000,y
             bne @loop
 
 
