@@ -36,6 +36,8 @@ Here we assume M starts in 8-bit mode.
 
 ## Smart loops
 
+For these examples, assume loop unrolling is turned off.
+
 ### For loop counters
 
 Suppose we have a loop of the form `for (int8_t i = 0; i < 10; i++)`. There are several possible optimizations:
