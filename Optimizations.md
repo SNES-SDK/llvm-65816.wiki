@@ -75,13 +75,15 @@ But this optimization is not possible with this code:
 
 Suppose we have this function, and both pointers are far pointers, and we limit arrays to 64 KB:
 
-    void strcpy(char *dest, const char *src)
+    void copy_string(char *dest, const char *src)
     {
         while(*dest++ = *src++)                 // Note assignment, not equality
             ;
     }
 
-It's cheaper to increment an index register than a pointer, so this should compile to:
+(This is not quite the same as strcpy because strcpy returns a `char *`. We're returning void for the sake of example.)
+
+It's cheaper to increment an index register than a pointer, so the loop should compile to:
 
             ldy #0
     @loop:
