@@ -34,7 +34,9 @@ Here we assume M starts in 8-bit mode.
             rep     #$20
 
 
-## Smart for loops
+## Smart loops
+
+### For loop counters
 
 Suppose we have a loop of the form `for (int8_t i = 0; i < 10; i++)`. There are several possible optimizations:
   * If it can be proven `i` will never be assigned a negative value inside the loop's body, it can be converted into a uint8_t or even a uint16_t. (A variable overflowing from positive to negative is undefined, so we don't have to worry about that case at all.)
@@ -58,6 +60,8 @@ Assuming `foo` is a nonvolatile char array, this should ideally compile to somet
             dex
             bpl @loop
 
+This is permissible because of C's as-if rule: the code still behaves "as if" the compiler had compiled it the way the programmer wrote it. Because the array is nonvolatile, we can safely ignore the possibility that, say, an interrupt handler will peek at the array in the middle of the loop.
+
 But this optimization is not possible with this code:
 
     for(unsigned i = 0; i < 10; i++) {
@@ -66,6 +70,24 @@ But this optimization is not possible with this code:
     }
 
 ...because `some_func` might expect `foo` to be written to in ascending order.
+
+### Pointer increments
+
+Suppose we have this function, and both pointers are far pointers, and we limit arrays to 64 KB:
+
+    void strcpy(char *dest, const char *src)
+    {
+        while(*dest++ = *src++)                 // Note assignment, not equality
+            ;
+    }
+
+It's cheaper to increment an index register than a pointer, so this should compile to:
+
+            ldy #0
+    @loop:
+            lda [src_ptr],y
+            sta [dst_ptr],y
+            bne @loop
 
 
 ## Direct page alignment
