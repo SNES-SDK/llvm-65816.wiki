@@ -34,6 +34,40 @@ Here we assume M starts in 8-bit mode.
             rep     #$20
 
 
+## Smart for loops
+
+Suppose we have a loop of the form `for (int8_t i = 0; i < 10; i++)`. There are several possible optimizations:
+  * If it can be proven `i` will never be assigned a negative value inside the loop's body, it can be converted into a uint8_t or even a uint16_t. (A variable overflowing from positive to negative is undefined, so we don't have to worry about that case at all.)
+  * If `i` is converted to an unsigned type and an index register is free, that register can be used for the counter.
+  * If `i` is not accessed inside the loop body, then the loop can be changed to count down instead of up, saving a compare instruction.
+  * Even if `i` is accessed inside the loop body, the loop can be modified to count down instead of up if it is only used as an index into a nonvolatile array and there are no side effects.
+
+An example of the last one:
+
+    for(unsigned i = 0; i < 10; i++) {
+        foo[i] = 0;
+    }
+
+Assuming `foo` is a nonvolatile char array, this should ideally compile to something like:
+
+            ; Assume M is set to 16-bit mode
+            ldx #8
+    @loop:
+            stz foo,x
+            dex
+            dex
+            bpl @loop
+
+But this optimization is not possible with this code:
+
+    for(unsigned i = 0; i < 10; i++) {
+        foo[i] = 0;
+        some_func();
+    }
+
+...because `some_func` might expect `foo` to be written to in ascending order.
+
+
 ## Direct page alignment
 
 The direct page is faster when aligned to a 256-byte boundary, so we could have a compiler switch to always increment/decrement the stack by 256.
