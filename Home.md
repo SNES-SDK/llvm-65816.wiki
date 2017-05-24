@@ -6,6 +6,7 @@ Anything in this section is subject to change at any time. If you have an idea, 
 * [[Structs]]
 * [[Volatiles]]
 * [[Large and dynamic local arrays]]
+* [[Floating point]]
 * [[Optimizations]]
 * [[Miscellaneous]]
 
