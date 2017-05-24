@@ -94,12 +94,15 @@ It's cheaper to increment an index register than a pointer, so the loop should i
             sta [dest],y
             bne @loop
 
-Incidentally, if the pointers are near pointers instead of far pointers, nothing special is necessary, since we already use the index registers as our pointers:
+Incidentally, if the pointers are near pointers instead of far pointers, nothing too special is necessary, since we already use the index registers as our pointers:
 
             ldx src
             ldy dest
+            dey
     @loop:
             lda $0000,x
+            inx
+            iny
             sta $0000,y
             bne @loop
 
