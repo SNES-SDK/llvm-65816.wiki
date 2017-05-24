@@ -127,6 +127,10 @@ Other:
 
 It's looking like this idea isn't even worth bothering with, but I'm documenting it to explain why not, and also in case there might be a way to make it work.
 
+## Pitfalls
+
+* You definitely don't want the compiler to [replace the implementation of memset with a call to memset](https://dbittman.github.io/posts/fighting-with-your-compiler.html).
+
 ## Miscellaneous
 
 * `lda foo; inc a; inc a; sta foo` is faster than `inc foo; inc foo` in 16-bit mode.
