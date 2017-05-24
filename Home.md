@@ -16,14 +16,13 @@ Anything in this section is subject to change at any time. If you have an idea, 
 ## Some useful links
 
 Other 65816 compilers:
-* [WDCTools](http://wdc65xx.com/WDCTools) (**BACK UP YOUR SYSTEM PATH VARIABLE BEFORE INSTALLING**)
+* [WDCTools](http://wdc65xx.com/WDCTools)
 * [TCC-65816](https://github.com/conleon/snes-sdk)
 * [LCC-65816](http://www.6502.org/tools/lang/)
 
 65816 documentation:
-* [WDC documentation](http://westerndesigncenter.com/wdc/documentation/w65c816s.pdf)
+* [WDC documentation](http://wdc65xx.com/support/documentation/) (datasheets, compiler manuals, etc.)
 * [WDC documentation errata](http://6502org.wikidot.com/errata-datasheets-w65c816s) (for an older version than the above)
-* [WDC816 compiler documentation](http://www.westerndesigncenter.com/wdc/documentation/816cc.pdf) (useful for comparison)
 
 LLVM documentation:
 * ["Building an LLVM Backend" presentation slides](http://llvm.org/devmtg/2014-04/PDFs/Talks/Building%20an%20LLVM%20backend.pdf)
