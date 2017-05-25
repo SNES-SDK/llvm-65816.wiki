@@ -30,3 +30,7 @@ According to the CERT C Coding Standard [§ CON02.C](https://www.securecoding.ce
 * Hardware registers.
 * Objects that can be accessed both inside and outside an interrupt handler. (This is a good reason to always mark hardware registers volatile even when they act like regular memory.)
 * Objects that can be accessed from multiple threads. (Yes, multithreading can be done on the 65816 in the form of cooperative multitasking.)
+
+## Miscellaneous
+
+* [Volatiles Are Miscompiled, and What to Do about It](http://llvm.org/pubs/2008-10-EMSOFT-Volatiles.html)
