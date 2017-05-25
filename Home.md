@@ -2,6 +2,7 @@
 Anything in this section is subject to change at any time. If you have an idea, just throw it on here.
 
 * [[Calling convention]]
+* [[Register allocation]]
 * [[Function pointers]]
 * [[Structs]]
 * [[Volatiles]]
