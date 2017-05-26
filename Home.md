@@ -29,6 +29,9 @@ LLVM documentation:
 * ["Building an LLVM Backend" presentation slides](http://llvm.org/devmtg/2014-04/PDFs/Talks/Building%20an%20LLVM%20backend.pdf)
 * [Life of an Instruction in LLVM](http://eli.thegreenplace.net/2012/11/24/life-of-an-instruction-in-llvm)
 
+C documentation:
+* [C11 draft standard](http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1548.pdf)
+
 Candidate libc implementations:
 * [newlib](http://www.sourceware.org/newlib/)
 
