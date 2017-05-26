@@ -18,8 +18,7 @@ We assume the same goes for back ends.
 
 We should ensure that volatile memory cannot be written to more than is immediately apparent. Consider this code:
 
-    volatile char * const SOME_REG = (char *)0x1234;
-
+    #define SOME_REG (volatile char *)0x1234;
     void func()
     {
         SOME_REG += 2;
