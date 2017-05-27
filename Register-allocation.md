@@ -15,14 +15,16 @@ In certain circumstances, it is OK to do 16-bit reads with A even though the val
 
 Registers X and Y are always kept 16-bit.
 
-Uses:
+Uses, in roughly descending order of priority:
   * Moving 16-bit values, especially while the M flag is set
   * Quickly incrementing or decrementing a 16-bit value by 2 or 3 (can also be done with A)
+  * Short pointers (e.g., `LDA $0000,X` where X is the pointer address)
   * Array indexing
   * Loop counters (often overlaps with array indexing)
-  * Short pointers (e.g., `LDA $0000,X` where X is the pointer address)
   * (X only) The high word of a 32-bit result, or second least significant word of a 64-bit result
 
 Naturally, these uses sometimes conflict with one another. For example, you can't use an index register as a loop counter if both are occupied holding pointers inside the loop body. In that case, the best solution is to use a temporary for the loop counter instead, which is faster than pushing and popping the index register.
 
 Sometimes these conflicts can be resolved by simply generating the code both ways and picking the one that uses fewer CPU cycles.
+
+Register X and register Y have different uses. But Y is more useful, which means X should be used as much as possible for things that don't need Y's extra capabilities.
