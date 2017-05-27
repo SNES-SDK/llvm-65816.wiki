@@ -45,6 +45,26 @@ According to the CERT C Coding Standard [§ CON02.C](https://www.securecoding.ce
 > many programmers mistakenly believe that volatile variables can correctly serve as synchronization primitives. Although the compiler is forbidden to reorder the sequence of reads and writes to a particular volatile variable, it may legally reorder these reads and writes with respect to reads and writes to other memory locations. This reordering alone is sufficient to make volatile variables unsuitable for use as synchronization primitives.
 
 
-## Miscellaneous
+## A pitfall
 
+Something to keep in mind for our SDK design...
+
+Picture this SNES code:
+
+    buf[0] = 0x47;
+    DMAP0 = 0x01;
+    BBAD0 = 0x18;
+    A1T0 = __get_low_addr(buf);
+    A1B1 = __get_bank(buf);
+    DAS0 = buf_len;
+    MDMAEN = 0x01;
+
+Assume all the hardware regs are volatile, but buf is not volatile. Since volatile is not a memory fence, the compiler is free to move buf[0] until after MDMAEN. Disastrous!
+
+An obvious workaround is to just make buf volatile, but that would hurt optimization of all accesses to it, not just the specific one that can cause trouble.
+
+The correct solution is to use a memory fence, also known as memory barrier, before the MDMAEN write.
+
+
+## References
 * [Volatiles Are Miscompiled, and What to Do about It](http://llvm.org/pubs/2008-10-EMSOFT-Volatiles.html)
