@@ -55,7 +55,7 @@ Picture this SNES code:
     DMAP0 = 0x01;
     BBAD0 = 0x18;
     A1T0 = __get_low_addr(buf);
-    A1B1 = __get_bank(buf);
+    A1B0 = __get_bank(buf);
     DAS0 = buf_len;
     MDMAEN = 0x01;
 
