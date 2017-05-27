@@ -59,7 +59,7 @@ Picture this SNES code:
     DAS0 = buf_len;
     MDMAEN = 0x01;
 
-Assume all the hardware regs are volatile, but buf is not volatile. Since volatile is not a memory fence, the compiler is free to move buf[0] until after MDMAEN. Disastrous!
+Assume all the hardware regs are volatile, but buf is not volatile. Since volatile does not imply a memory barrier, the compiler is free to move buf[0] until after MDMAEN. Disastrous!
 
 An obvious workaround is to just make buf volatile, but that would hurt optimization of all accesses to it, not just the specific one that can cause trouble.
 
