@@ -63,7 +63,22 @@ Assume all the hardware regs are volatile, but buf is not volatile. Since volati
 
 An obvious workaround is to just make buf volatile, but that would hurt optimization of all accesses to it, not just the specific one that can cause trouble.
 
-The correct solution is to use a memory fence, also known as memory barrier, before the MDMAEN write.
+The correct solution is to use a memory barrier before the MDMAEN write:
+
+    buf[0] = 0x47;
+    DMAP0 = 0x01;
+    BBAD0 = 0x18;
+    A1T0 = __get_low_addr(buf);
+    A1B0 = __get_bank(buf);
+    DAS0 = buf_len;
+    barrier();
+    MDMAEN = 0x01;
+
+The barrier macro can be defined as:
+
+    #define barrier() __asm__ __volatile__("": : :"memory")
+
+The Linux kernel uses this macro for clang and GCC.
 
 
 ## References
