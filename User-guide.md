@@ -59,7 +59,7 @@ When in doubt, examine the compiler's ASM output.
 
 One of the oldest tricks in the book is using shifts in place of multiplication and division. Well, you don't need to do it, because the compiler is smart enough to do it for you. So be unafraid to write things such as `foo*2`; the compiler will do the right thing and your code will often be clearer and easier to read.
 
-There are times where shifts are *not* equivalent. A frequent mistake is to do something like `foo << 1` where `foo` is negative; the operation is undefined! Multiplying by two instead will still use a shift instruction under the hood, and it won't be considered undefined behavior so long as the result doesn't overflow.
+There are times where shifts are *not* equivalent. A frequent mistake is to do something like `foo << 1` where `foo` is negative; according to the C standard, the operation is undefined! Multiplying by two instead will still use a shift instruction under the hood, and it will never be considered undefined behavior so long as the result doesn't overflow.
 
 However...
 
