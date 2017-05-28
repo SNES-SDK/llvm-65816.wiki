@@ -14,6 +14,9 @@ Anything in this section is subject to change at any time. If you have an idea, 
 ## Examples
 * [[Hello, world!]]
 
+## User guide
+* [[User guide]]
+
 ## Some useful links
 
 Other 65816 compilers:
