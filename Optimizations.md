@@ -141,3 +141,4 @@ It's looking like this idea isn't even worth bothering with, but I'm documenting
 * A fast way to dereference a near pointer is to just stuff it in X or Y and do `lda $0000,x`.
 * MVN/MVP can replace some memset and memcpy calls (and their equivalent manual loops). Note that the array must be nonvolatile, or else it could be MMIO and the trick would not have the desired result, and note also that the array must not cross bank boundaries.
 * If inlining is enabled, a module-local function (static or anon-namespaced), whether declared inline or not, should *always* be inlined if its address is never taken and it's only called in one place, so long as the caller and callee reside in the same segment.
+* [A few tricks at codebase64](http://codebase64.org/doku.php?id=base:6502_6510_maths) (for 6502, but some techniques can be adapted to 16-bit)
