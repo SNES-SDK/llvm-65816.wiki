@@ -41,15 +41,17 @@ For one thing, the compiler must emit a `SEP` or `REP` instruction every time yo
 
 For another, promoting an 8-bit value to 16-bit is a bit slow. If it's unsigned, the compiler has to zero out the high byte (`AND #$00FF`). If it's signed, it's even worse: the compiler has to extend the sign, which takes several instructions.
 
-One exception to this is you may want to make loop counters 16-bit for simple loops. This is because the compiler will try to use an index register for your loop counter, and those are kept in 16-bit mode. Note that the compiler will not use an index register for your loop counter if your loop makes a non-inline function call.
+One exception to this is you may want to make loop counters 16-bit for simple loops. This is because the compiler will try to use an index register for your loop counter, and those are kept in 16-bit mode. Note that the compiler will not use an index register for your loop counter if your loop makes a non-inline function call. If performance is really important in that function, you'll want to examine the ASM output to see what the compiler does.
 
 ### Bit shifts are slow (but not always)
 
 If you've programmed 6502 or 65816 ASM, you probably know that the processor can only shift one bit at a time. Shifting a 64-bit value by 3 takes a long time, especially if it's not an in-place shift!
 
-(The next bit probably won't apply to early versions of the compiler:)
+(This next section or two probably won't apply to early versions of the compiler:)
 
-That said, the compiler is pretty smart and will optimize certain shifting patterns. For example, `foo << 8` (where `foo` is 16-bit) can be done in two instructions: `XBA` followed by `AND #$00FF`. For `(foo << 8) | (foo >> 8)` we can do one better: just `XBA`. `foo >> 15` becomes something like `ASL; ROL; AND #$0001`. But remember, all these tricks can only be used when the shift count is known at compile time.
+That said, the compiler is pretty smart and will optimize certain shifting patterns. For example, `foo << 8` (where `foo` is 16-bit) can be done in two instructions: `XBA` followed by `AND #$00FF`. For `(foo << 8) | (foo >> 8)` we can do one better: just `XBA`. `foo >> 15` becomes something like `ASL; ROL; AND #$0001`.
+
+Shifting by a variable amount is definitely slow, but it might be faster than any of the alternatives. The compiler has two options here: either generate a loop (slow but compact) or generate a jump or call table (large but usually faster).
 
 When in doubt, examine the compiler's ASM output.
 
