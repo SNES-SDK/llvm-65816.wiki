@@ -58,7 +58,7 @@ Here's what a jump table solution might look like:
         asl
     ; etc.
 
-This time a 15-bit shift takes 48 cycles, but a 1-bit shift takes only 20. Again, there's no range checking. It's far less space-efficient than the call table and doesn't save that many cycles for short shifts (the call table version is only 8 cycles slower for a 1-bit shift), so the call table might be generally better.
+This time a 15-bit shift takes 48 cycles, but a 1-bit shift takes only 20. Again, there's no range checking. It's far less space-efficient than the call table if such operations are used more than once, and doesn't save that many cycles for short shifts (the call table version is only 8 cycles slower for a 1-bit shift), so the call table might be generally better.
 
 
 ### Sign extension
