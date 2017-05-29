@@ -2,6 +2,10 @@ This is our ideal register allocation scheme. I (Kef) don't really expect LLVM t
 
 The rough details of the register allocation scheme are expected to be described in a user guide, albeit with the caveat that the programmer must not rely on them for inline ASM (and in fact using inline ASM will likely invalidate this scheme).
 
+## Strategy
+
+Our register allocation strategy must differ greatly from the traditional one. In the traditional model, things are ideally stuffed into registers and "spilled" onto the stack only when necessary. While that's technically also what we want, on the 65816, we've only got three registers, two of which are useless for any kind of arithmetic beyond incrementing, decrementing, and array indexing. That means that so-called "spilling" should be our default behavior, not a last resort. We should see putting something in a register as an optimization, rather than putting something on the stack as a pessimization.
+
 ## Register A
 
 The use of the A register should be pretty obvious:
