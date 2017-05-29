@@ -24,6 +24,8 @@ Some typical undefined behaviors to avoid:
   * Signed integer overflow (unless you pass `-fno-strict-overflow`)
   * `foo << 1` where `foo` is a negative signed number
   * Dereferencing a null pointer, even if it's a read and not a write
+  * Using the value of an uninitialized local variable
+  * Incrementing or decrementing a pointer past the beginning or end of an array (unless it's pointing to the first byte past the end), even if the pointer is never dereferenced afterward
 
 ## Optimization
 
