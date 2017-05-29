@@ -16,30 +16,50 @@ When we have something like `foo << 2`, we can simply emit the optimal code for 
 
 There are two options here: a loop; or a jump or call table. The loop is simple and obvious enough, and it may be the best solution when foo is an 8-bit value:
 
-            lda foo
-            ldx bar
-            beq @no_shift
+        lda foo
+        ldx bar
+        beq @no_shift
     @loop:
-            lsr
-            dex
-            bne @loop
+        lsr
+        dex
+        bne @loop
     @no_shift:
 
 In the worst case, assuming the program is standard conformant (and therefore bar is < 8), the loop iterates 7 times, taking 48 cycles. But what if foo is 16-bit and the shift count is 15? The loop body will take 104 cycles! A call table is faster:
 
-            lda bar
-            asl                 ; convert to 16-bit table index
-            tax
-            lda foo
-            jsr (call_tbl,x)
+        lda bar
+        asl                 ; convert to 16-bit table index
+        tax
+        lda foo
+        jsr (call_tbl,x)
 
     Shift16BitAccLeftBy15:
-            lsr
-            ror
-            and #$8000
-            rts
+        lsr
+        ror
+        and #$8000
+        rts
 
 ...about 35 cycles for the whole shebang. But this doesn't range-check the shift count, and the program will branch to nowhere if the shift count is out of range. The C standard permits this, and clang can guard against it with the appropriate sanitizer, but it can still be an unpleasant, hard-to-debug surprise. It's also pretty slow for small shift counts like 1 or 2 where the loop would be more efficient, but the shift count doesn't have to be too large for it to even out.
+
+Here's what a jump table solution might look like:
+
+        lda bar
+        asl                 ; convert to 16-bit table index
+        tax
+        lda foo
+        jmp (jump_tbl,x)
+
+    ; Notice we fall through
+    Shift16BitAccLeftBy15:
+        asl
+    Shift16BitAccLeftBy14:
+        asl
+    Shift16BitAccleftBy13:
+        asl
+    ; etc.
+
+This time a 15-bit shift takes 48 cycles, but a 1-bit shift takes only 20. Again, there's no range checking. It's far less space-efficient than the call table and doesn't save that many cycles for short shifts (the call table version is only 8 cycles slower for a 1-bit shift), so the call table might be generally better.
+
 
 ### Sign extension
 
