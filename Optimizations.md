@@ -39,7 +39,7 @@ In the worst case, assuming the program is standard conformant (and therefore ba
         and #$8000
         rts
 
-...about 35 cycles for the whole shebang. But this doesn't range-check the shift count, and the program will branch to nowhere if the shift count is out of range. The C standard permits this, and clang can guard against it with the appropriate sanitizer, but it can still be an unpleasant, hard-to-debug surprise. It's also pretty slow for small shift counts like 1 or 2 where the loop would be more efficient, but the shift count doesn't have to be too large for it to even out.
+...about 33 cycles for the whole shebang. But this doesn't range-check the shift count, and the program will branch to nowhere if the shift count is out of range. The C standard permits this, and clang can guard against it with the appropriate sanitizer, but it can still be an unpleasant, hard-to-debug surprise. It's also pretty slow for small shift counts like 1 or 2 where the loop would be more efficient, but the shift count doesn't have to be too large for it to even out.
 
 Here's what a jump table solution might look like:
 
@@ -58,7 +58,7 @@ Here's what a jump table solution might look like:
         asl
     ; etc.
 
-This time a 15-bit shift takes 48 cycles, but a 1-bit shift takes only 20. Again, there's no range checking. It's far less space-efficient than the call table if such operations are used more than once, and doesn't save that many cycles for short shifts (the call table version is only 8 cycles slower for a 1-bit shift), so the call table might be generally better.
+This time a 15-bit shift takes 50 cycles, but a 1-bit shift takes only 22. Again, there's no range checking. It's far less space-efficient than the call table if such operations are used more than once, and doesn't save that many cycles for short shifts (the call table version is only 8 cycles slower for a 1-bit shift), so the call table might be generally better.
 
 
 ### Sign extension
