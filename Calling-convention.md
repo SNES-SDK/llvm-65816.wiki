@@ -4,16 +4,18 @@ On function entry:
   * (FastROM ISR only) JML to the next instruction.
   * Clear the M and X flag (set full 16-bit mode), since this will be necessary for the SP decrement, and, in ISRs, the register pushes.
   * (ISR only) Push the A, X, and Y registers. Pushes can be omitted for registers not used in the function if there are no function calls.
-  * Push DP
+  * TDC, TAX (puts old stack pointer in X)
   * Decrement SP by the size necessary to hold the stack frame
   * Transfer SP to DP
+  * Push X (old stack pointer) twice
   * (ISR only) Push DB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
   * (farcall/ISR only) Set DB to PB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
 
 On function exit:
-  * Clear X flag if for some reason it might not be clear.
-  * Transfer DP to SP
-  * Pop DP
+  * Clear X flag if for some reason it might not be clear
+  * Pop DP (old stack pointer)
+  * Pop X (old stack pointer again)
+  * TXS
   * (ISR only) The M and X flags are cleared and the DB, Y, X, and A registers are popped as necessary.
   * Return using RTS for nearcall, RTL for farcall, RTI for ISR
 
