@@ -8,7 +8,8 @@ Anything in this section is subject to change at any time. If you have an idea, 
 * [[Volatiles]]
 * [[Large and dynamic local arrays]]
 * [[Floating point]]
-* [[COMDAT sections]]
+* [[Object code]]
+* [[COMDAT sections]] (for cc65 suite)
 * [[Optimizations]]
 * [[Miscellaneous]]
 
