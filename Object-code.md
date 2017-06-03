@@ -15,8 +15,9 @@ WDC's object format is undocumented as far as I know, and there is no source cod
 This is the table used to resolve external symbols, and it's similar in both ELF and COFF formats.
 
 These are the types of relocations we could conceivably need:
-  * Insert bank of symbol (1 byte)
-  * Insert low word of symbol address (2 bytes)
-  * Insert full symbol address (3 bytes) -- equivalent to inserting low address followed by byte
-  * Insert low word of symbol address minus one (2 bytes)
+  * Insert bank of symbol address (1 byte)
+  * Insert short address (2 bytes)
+  * Insert full symbol address (3 bytes) -- equivalent to inserting low address followed by bank
+  * Insert short return address (2 bytes) -- i.e., short address minus one
+  * Insert long return address (3 bytes) -- equivalent to inserting short return address followed by bank
   * Insert relative branch (2 bytes) -- only for position-independent code
