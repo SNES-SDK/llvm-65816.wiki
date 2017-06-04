@@ -10,7 +10,7 @@ Any coding tricks for producing fast code go here.
   * With these tricks, only the most significant byte needs to be checked unless the variable is marked volatile (in which case it may be an MMIO operation and the full value should be read). This means, for instance, when checking a non-volatile word, we may not have to change the M flag, though it may be advantageous to do so anyway if it's followed by 8-bit code.
 * `(some_chars[i+1] << 8) | some_chars[i]` and `(some_chars[i+1] << 8) + some_chars[i]` should both resolve into simple 16-bit reads. `(some_chars[i] << 8) | some_chars[i+1]` should be a 16-bit read followed by XBA.
 * Testing the most or least significant bit of the accumulator is done most efficiently with ASL/LSR, so long as clobbering the accumulator is OK.
-  * An if/else-if chain where each condition tests the next bit can be replaced with a series of shifts in this mianner. However, such a chain may be hard to detect, and it still clobbers the accumulator.
+  * An if/else-if chain where each condition tests the next bit can be replaced with a series of shifts in this manner. However, such a chain may be hard to detect, and it still clobbers the accumulator.
 
 ### Bit shifting by a variable amount
 
