@@ -172,11 +172,13 @@ Benefits:
 Disadvantages:
   * Huge stack usage! 4 KB of stack only gets us a maximum call depth of 16, though that may be plenty for software that doesn't use recursion.
   * Common subexpression elimination can create large call stacks if it moves subexpressions to subroutines, so these optimizations might not play well together.
-  * We can't use the overlapping stack frames optimization. This would probably significantly reduce our gains, since we have to explicitly push things onto the stack before calling a function.
+  * We can't use the overlapping stack frames optimization. This might significantly reduce our gains, since we have to explicitly push things onto the stack before calling a function.
   * This optimization is incompatible with dynamic stack allocation.
+  * We can't push things onto the stack to preserve them across function calls.
+  * We'd need a different calling convention.
 
 Other:
-  * Tail call optimization would help take the edge off.
+  * Tail call optimization would be trivial and help take the edge off.
 
 It's looking like this idea isn't even worth bothering with, but I'm documenting it to explain why not, and also in case there might be a way to make it work.
 
