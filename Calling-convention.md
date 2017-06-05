@@ -22,7 +22,7 @@ On function exit:
 Return value:
   * Integers:
     * Lowest 16 bits stored in A
-    * Highest 16 bits stored in X
+    * Highest 16 bits stored in Y
     * If the return value is 64-bit, then the upper 32 bits are stored on the stack, with the least significant bytes taking the place of the first parameter. This means at least 4 bytes of stack must be allocated for parameters, even if the function otherwise requires less (but only for functions that return 64-bit values).
     * M flag is set if the return type is 8-bit, clear otherwise
   * Booleans:
