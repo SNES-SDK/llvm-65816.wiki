@@ -13,8 +13,8 @@ Anything in this section is subject to change at any time. If you have an idea, 
 * [[Optimizations]]
 * [[Miscellaneous]]
 
-## Examples
-* [[Hello, world!]]
+## Case studies
+* [[Case study: strcpy]]
 
 ## User guide
 * [[User guide]]
