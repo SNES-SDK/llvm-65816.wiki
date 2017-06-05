@@ -101,15 +101,13 @@ Here's what an unoptimized, straight translation would look like:
             ldx     %4
             inx
             stx     %6
-            ldx     %4
-            lda     $0000,x
+            lda     (%4)
             sta     %7
             ldx     %5
             inx
             stx     %8
             lda     %7
-            ldx     %5
-            sta     $0000,x
+            sta     (%5)
 
             ; set up phi node for next iteration of loop
             ldx     %6
