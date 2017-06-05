@@ -205,7 +205,7 @@ We can eliminate %6 and %8, since their only use is to be stuffed into %4 and %5
             [epilogue here]
             rts
 
-Since we indirect through %4 and %5, we'll prefer to use index registers for them. And hey, all our operations with them can be done with index registers! So let's replace %4 with X and %5 with Y:
+Since we indirect through %4 and %5, we might prefer to use index registers for them. And hey, all our operations with them can be done with index registers! So let's replace %4 with X and %5 with Y:
 
     strcpy:
             [prologue here]
