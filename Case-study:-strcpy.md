@@ -130,9 +130,7 @@ Quite an abomination compared to our hand-written version, isn't it? (Also, I li
 
 What if we start with a "lower intermediate" representation instead?
 
-movb = move byte
-movw = move word
-destination operands are rightmost
+movb = move byte; movw = move word; destination operands are rightmost
 
 
     strcpy:
