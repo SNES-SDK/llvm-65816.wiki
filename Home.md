@@ -15,6 +15,7 @@ Anything in this section is subject to change at any time. If you have an idea, 
 
 ## Case studies
 * [[Case study: strcpy]]
+* [[Case study: interleave]]
 
 ## User guide
 * [[User guide]]
