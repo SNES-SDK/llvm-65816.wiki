@@ -2,7 +2,7 @@ Throughout this example, we're going to assume pointers are near pointers for th
 
 Behold a typical implementation of strcpy:
 
-    char *strcpy(char *restrict dest, char *restrict src)
+    char *strcpy(char *restrict dest, const char *restrict src)
     {
         char *p = dest;
         while((*p++ = *src++) != '\0')
