@@ -271,7 +271,7 @@ Now let's rewrite this in more traditional syntax:
             beq     @while_cond
 
             rep     #$20
-            lda     %0
+            lda     @dest
             [epilogue here]
             rts
 
