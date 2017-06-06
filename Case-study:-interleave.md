@@ -174,7 +174,6 @@ Simplify away %inc:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, %i.010
             movw    %out, %out.addr.09
     for.body:
@@ -200,7 +199,6 @@ Simplify away %inc:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, %out.addr.09
     for.body:
@@ -226,7 +224,6 @@ There's now the thorny matter of %indec.ptr2. According to the original logic, i
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, %out.addr.09
     for.body:
@@ -252,7 +249,6 @@ Now let's replace the remaining getp's with addw's:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, %out.addr.09
     for.body:
@@ -278,7 +274,6 @@ We notice that %incdec.ptr and %incdec.ptr2 can be merged with a little reorderi
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, %out.addr.09
     for.body:
@@ -304,7 +299,6 @@ Likewise with %incdec.ptr and %out.addr.09:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, %out.addr.09
     for.body:
@@ -329,7 +323,6 @@ X is still free, and %out.addr.09 doesn't do anything X can't:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, x
     for.body:
@@ -354,7 +347,6 @@ Remove redundant loads and stores of A:
             cmpw    %size, 0
             beq     for.cond.cleanup
 
-            ; phi nodes for %for.body.preheader
             movw    0, y
             movw    %out, x
     for.body:
@@ -380,9 +372,8 @@ Fix up that CMPW at the beginning to use a register:
 And now we finally have 65816 ASM:
 
             ldx     @size
-            beq     for.cond.cleanup
+            beq     for_cond_cleanup
 
-            ; phi nodes for %for.body.preheader
             ldy     #0
             ldx     %out
     @for_body:
@@ -405,9 +396,8 @@ And now we finally have 65816 ASM:
 Hoist the first SEP and remove the redundant ones:
 
             ldx     @size
-            beq     for.cond.cleanup
+            beq     for_cond_cleanup
 
-            ; phi nodes for %for.body.preheader
             ldy     #0
             ldx     @out
             sep     #$20
