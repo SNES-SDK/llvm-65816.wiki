@@ -372,7 +372,7 @@ Fix up that CMPW at the beginning to use a register:
 And now we finally have 65816 ASM:
 
             ldx     @size
-            beq     for_cond_cleanup
+            beq     @for_cond_cleanup
 
             ldy     #0
             ldx     %out
@@ -396,7 +396,7 @@ And now we finally have 65816 ASM:
 Hoist the first SEP and remove the redundant ones:
 
             ldx     @size
-            beq     for_cond_cleanup
+            beq     @for_cond_cleanup
 
             ldy     #0
             ldx     @out
