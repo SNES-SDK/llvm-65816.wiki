@@ -70,7 +70,7 @@ clang's LLVM IR output for the C code should look something like:
       br i1 %exitcond, label %for.cond.cleanup.loopexit, label %for.body
     }
 
-(This is based on its output for ARM, with sizes to match the 65816's. The LLVM IR produced for x86-64 isn't as suitable.)
+(This is based on its output for ARM, with sizes adjusted to match the 65816's. The LLVM IR produced for x86-64 isn't as suitable.)
 
 First in high-level assembly, like we did for strcpy:
 
