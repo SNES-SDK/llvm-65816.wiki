@@ -219,7 +219,7 @@ Simplify away %inc:
             bne     for.body
     for.cond.cleanup:
 
-There's now the thorny matter of %indec.ptr2. According to the original logic, it really ought to be set to %incdec.ptr+1, but instead it's set to %out.addr.09+2. That works fine for modern architectures, but not for us; we don't have a (foo+2) addressing mode! We can prove that %out.addr.09+2 is equivalent to %incdec.ptr+1 -- but ideally, we'd not let LLVM generate such nonsense in the first place. (Since it doesn't at -O0, there must be some pass that's inserting it at -O1 or above.) Whatever the means, let's assume the substitution has been made:
+There's now the thorny matter of %incdec.ptr2. According to the original logic, it really ought to be set to %incdec.ptr+1, but instead it's set to %out.addr.09+2. That works fine for modern architectures, but not for us; we don't have a (foo+2) addressing mode! We can prove that %out.addr.09+2 is equivalent to %incdec.ptr+1 -- but ideally, we'd not let LLVM generate such nonsense in the first place. (Since it doesn't at -O0, there must be some pass that's inserting it at -O1 or above.) Whatever the means, let's assume the substitution has been made:
 
             cmpw    %size, 0
             beq     for.cond.cleanup
