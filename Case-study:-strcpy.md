@@ -5,7 +5,7 @@ Behold a typical implementation of strcpy:
     char *strcpy(char *restrict dest, const char *restrict src)
     {
         char *p = dest;
-        while((*p++ = *src++) != '\0')
+        while ((*p++ = *src++) != '\0')
             ;
         return dest;
     }
@@ -13,7 +13,7 @@ Behold a typical implementation of strcpy:
 How should it look when compiled? For giggles, let's see how wdc816cc translates the function body (passing in the -SOP flag for best optimization):
 
     ;    char *p = dest;
-    ;    while((*p++ = *src++) != '\0')
+    ;    while ((*p++ = *src++) != '\0')
     p_1 set 0
         lda <L2+dest_0
         sta <L3+p_1
