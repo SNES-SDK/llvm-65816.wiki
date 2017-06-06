@@ -10,31 +10,7 @@ Behold a typical implementation of strcpy:
         return dest;
     }
 
-
-How should it look when compiled? Here's a hand-written ASM version as something to shoot for:
-
-    strcpy:
-            [prologue here]
-
-            sep     #$20
-            ldx     @src
-            ldy     @dest
-    @loop:
-            lda     $0000,x
-            inx
-            sta     $0000,y
-            iny
-            cmp     #0
-            bne     @loop
-
-            rep     #$20
-            lda     @dest
-            [epilogue here]
-            rts
-
-(We can eliminate the `cmp #0` by decrementing X and Y before the loop, and then incrementing them before the LDA in the loop... but let's keep things easy for now. Besides, this is quite acceptable even if not ideal.)
-
-For giggles, let's see how wdc816cc translates the function body (passing in the -SOP flag for best optimization):
+How should it look when compiled? For giggles, let's see how wdc816cc translates the function body (passing in the -SOP flag for best optimization):
 
     ;    char *p = dest;
     ;    while((*p++ = *src++) != '\0')
@@ -61,10 +37,32 @@ For giggles, let's see how wdc816cc translates the function body (passing in the
     ;    return dest;
         lda <L2+dest_0
 
-Pretty bad. There's no use of index registers. The equality comparison apparently entails a promotion to int. There are two accumulator size toggles in the loop. The `lda (<R1)` before the `and #$ff` is also redundant.
+This is pretty bad. There's no use of index registers. The equality comparison apparently entails a promotion to int. There are two accumulator size toggles in the loop. The `lda (<R1)` before the `and #$ff` is also redundant. Clearly, there's much to improve on here.
 
+Here's a hand-written ASM version as something to shoot for:
 
-clang produces something like this when you pass in -O3:
+    strcpy:
+            [prologue here]
+
+            sep     #$20
+            ldx     @src
+            ldy     @dest
+    @loop:
+            lda     $0000,x
+            inx
+            sta     $0000,y
+            iny
+            cmp     #0
+            bne     @loop
+
+            rep     #$20
+            lda     @dest
+            [epilogue here]
+            rts
+
+(We can eliminate the `cmp #0` by decrementing X and Y before the loop, and then incrementing them before the LDA in the loop... but let's keep things easy for now. Besides, this is quite acceptable even if not ideal.)
+
+Now let's compile the C function with clang and look at the LLVM IR output. It produces something like this when you pass in -O3:
 
     ; Function Attrs: norecurse nounwind uwtable
     define i8* @strcpy(char*, char*)(i8* returned, i8* nocapture readonly) local_unnamed_addr #0 {
