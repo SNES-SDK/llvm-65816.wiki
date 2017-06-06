@@ -65,24 +65,23 @@ Here's a hand-written ASM version as something to shoot for:
 Now let's compile the C function with clang and look at the LLVM IR output. It produces something like this when you pass in -O3:
 
     ; Function Attrs: norecurse nounwind uwtable
-    define i8* @strcpy(char*, char*)(i8* returned, i8* nocapture readonly) local_unnamed_addr #0 {
-      br label %3
+    define i8* @strcpy(i8* noalias returned %dest, i8* noalias nocapture readonly %src) local_unnamed_addr #0 {
+    entry:
+      br label %while.cond
 
-    ; <label>:3:                                      ; preds = %3, %2
-      %4 = phi i8* [ %1, %2 ], [ %6, %3 ]
-      %5 = phi i8* [ %0, %2 ], [ %8, %3 ]
-      %6 = getelementptr inbounds i8, i8* %4, i16 1
-      %7 = load i8, i8* %4, align 1
-      %8 = getelementptr inbounds i8, i8* %5, i16 1
-      store i8 %7, i8* %5, align 1
-      %9 = icmp eq i8 %7, 0
-      br i1 %9, label %10, label %3
+    while.cond:                                       ; preds = %while.cond, %entry
+      %src.addr.0 = phi i8* [ %src, %entry ], [ %incdec.ptr, %while.cond ]
+      %p.0 = phi i8* [ %dest, %entry ], [ %incdec.ptr1, %while.cond ]
+      %incdec.ptr = getelementptr inbounds i8, i8* %src.addr.0, i16 1
+      %0 = load i8, i8* %src.addr.0, align 1, !tbaa !2
+      %incdec.ptr1 = getelementptr inbounds i8, i8* %p.0, i16 1
+      store i8 %0, i8* %p.0, align 1, !tbaa !2
+      %cmp = icmp eq i8 %0, 0
+      br i1 %cmp, label %while.end, label %while.cond
 
-    ; <label>:10:                                     ; preds = %3
-      ret i8* %0
+    while.end:                                        ; preds = %while.cond
+      ret i8* %dest
     }
-
-(Note that %0 is dest, %1 is src, and %2 is a label pointing to the start of the function.)
 
 
 Here's what an unoptimized, straight translation would look like:
@@ -91,33 +90,33 @@ Here's what an unoptimized, straight translation would look like:
             [prologue here]
 
             sep     #$20
-            ldx     %1
-            stx     %4
-            ldx     %0
-            stx     %5
-    %3:
-            ldx     %4
+            ldx     %src
+            stx     %src.addr.0
+            ldx     %dest
+            stx     %p.0
+    while.cond:
+            ldx     %src.addr.0
             inx
-            stx     %6
-            lda     (%4)
-            sta     %7
-            ldx     %5
+            stx     %incdec.ptr
+            lda     (%src.addr.0)
+            sta     %0
+            ldx     %p.0
             inx
-            stx     %8
-            lda     %7
-            sta     (%5)
+            stx     %incdec.ptr1
+            lda     %0
+            sta     (%p.0)
 
             ; set up phi node for next iteration of loop
-            ldx     %6
-            stx     %4
-            ldx     %8
-            stx     %5
+            ldx     %incdec.ptr
+            stx     %src.addr.0
+            ldx     %incdec.ptr1
+            stx     %p.0
 
-            lda     %7
-            bne     %3
+            lda     %0
+            bne     while.cond
 
             rep     #$20
-            lda     %0
+            lda     %dest
             [epilogue here]
             rts
 
@@ -132,22 +131,22 @@ movb = move byte; movw = move word; destination operands are rightmost
     strcpy:
             [prologue here]
 
-            movw    %1, %4
-            movw    %0, %5
-    %3:
-            addw    %4, 1, %6
-            movb    (%4), %7
-            addw    %5, 1, %8
-            movb    %7, (%5)
+            movw    %src, %src.addr.0
+            movw    %dest, %p.0
+    while.cond:
+            addw    %src.addr.0, 1, %incdec.ptr
+            movb    (%src.addr.0), %0
+            addw    %p.0, 1, %incdec.ptr1
+            movb    %0, (%p.0)
 
             ; set up phi node for next iteration of loop
-            movw    %6, %4
-            movw    %8, %5
+            movw    %incdec.ptr, %src.addr.0
+            movw    %incdec.ptr1, %p.0
 
-            cmpb    %7, 0
-            beq     %3
+            cmpb    %0, 0
+            beq     while.cond
 
-            movw    %0, a
+            movw    %dest, a
             [epilogue here]
             rts
 
@@ -158,108 +157,108 @@ Since we have decided that index registers should be 16-bit at all times, we kno
     strcpy:
             [prologue here]
 
-            movw    %1, %4
-            movw    %0, %5
-    %3:
-            addw    %4, 1, %6
-            movb    (%4), a
-            movb    a, %7
-            addw    %5, 1, %8
-            movb    %7, a
-            movb    a, (%5)
+            movw    %src, %src.addr.0
+            movw    %dest, %p.0
+    while.cond:
+            addw    %src.addr.0, 1, %incdec.ptr
+            movb    (%src.addr.0), a
+            movb    a, %0
+            addw    %p.0, 1, %incdec.ptr1
+            movb    %0, a
+            movb    a, (%p.0)
 
             ; set up phi node for next iteration of loop
-            movw    %6, %4
-            movw    %8, %5
+            movw    %incdec.ptr, %src.addr.0
+            movw    %incdec.ptr1, %p.0
 
-            movb    %7, a
+            movb    %0, a
             cmpb    a, 0
-            beq     %3
+            beq     while.cond
 
-            movw    %0, a
+            movw    %dest, a
             [epilogue here]
             rts
 
-With some minor reordering, we can eliminate %6 and %8, since their only use is to be stuffed back into %4 and %5:
+With some minor reordering, we can eliminate %incdec.ptr and %incdec.ptr1, since their only use is to be stuffed back into %src.addr.0 and %p.0:
 
     strcpy:
             [prologue here]
 
-            movw    %1, %4
-            movw    %0, %5
-    %3:
-            movb    (%4), a
-            movb    a, %7
-            addw    %4, 1, %4
-            movb    %7, a
-            movb    a, (%5)
-            addw    %5, 1, %5
+            movw    %src, %src.addr.0
+            movw    %dest, %p.0
+    while.cond:
+            movb    (%src.addr.0), a
+            movb    a, %0
+            addw    %src.addr.0, 1, %src.addr.0
+            movb    %0, a
+            movb    a, (%p.0)
+            addw    %p.0, 1, %p.0
 
-            movb    %7, a
+            movb    %0, a
             cmpb    a, 0
-            beq     %3
+            beq     while.cond
 
-            movw    %0, a
+            movw    %dest, a
             [epilogue here]
             rts
 
-Let's look at %4 and %5. What operations do we do with them? (Let's use "%this" to refer to the variables in question)
+Let's look at %src.addr.0 and %p.0. What operations do we do with them? (Let's use "%this" to refer to the variables in question)
   * movw var, %this
   * movw a, (%this)
   * movw (%this), a
   * addw %this, 1, %this (i.e., in-place increment)
 
-Hey, all of these operations can be done with index registers! So let's replace %4 with X and %5 with Y:
+Hey, all of these operations can be done with index registers! So let's replace %src.addr.0 with X and %p.0 with Y:
 
     strcpy:
             [prologue here]
 
-            movw    %1, x
-            movw    %0, y
-    %3:
+            movw    %src, x
+            movw    %dest, y
+    while.cond:
             movb    (x), a
-            movb    a, %7
+            movb    a, %0
             incw    x
-            movb    %7, a
+            movb    %0, a
             movb    a, (y)
             incw    y
 
-            movb    %7, a
+            movb    %0, a
             cmpb    a, 0
-            beq     %3
+            beq     while.cond
 
-            movw    %0, a
+            movw    %dest, a
             [epilogue here]
             rts
 
-We can eliminate %7, since all its reads are to a register that already holds its value:
+We can eliminate %0, since all its reads are to a register that already holds its value:
 
     strcpy:
             [prologue here]
 
-            movw    %1, x
-            movw    %0, y
-    %3:
+            movw    %src, x
+            movw    %dest, y
+    while.cond:
             movb    (x), a
             incw    x
             movb    a, (y)
             incw    y
 
             cmpb    a, 0
-            beq     %3
+            beq     while.cond
 
-            movw    %0, a
+            movw    %dest, a
             [epilogue here]
             rts
 
-Now let's rewrite this in traditional syntax:
+Now let's rewrite this in more traditional syntax:
 
     strcpy:
             [prologue here]
 
-            ldx     %1
-            ldy     %0
-    %3:
+            ldx     @src
+            ldy     @dest
+    @while_cond:
             sep     #$20
             lda     $0000,x
             inx
@@ -269,7 +268,7 @@ Now let's rewrite this in traditional syntax:
 
             sep     #$20
             cmp     #0
-            beq     %3
+            beq     @while_cond
 
             rep     #$20
             lda     %0
