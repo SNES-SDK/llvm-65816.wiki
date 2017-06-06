@@ -180,7 +180,7 @@ Since we have decided that index registers should be 16-bit at all times, we kno
             [epilogue here]
             rts
 
-We can eliminate %6 and %8, since their only use is to be stuffed into %4 and %5:
+With some minor reordering, we can eliminate %6 and %8, since their only use is to be stuffed back into %4 and %5:
 
     strcpy:
             [prologue here]
@@ -203,7 +203,13 @@ We can eliminate %6 and %8, since their only use is to be stuffed into %4 and %5
             [epilogue here]
             rts
 
-Since we indirect through %4 and %5, we might prefer to use index registers for them. And hey, all our operations with them can be done with index registers! So let's replace %4 with X and %5 with Y:
+Let's look at %4 and %5. What operations do we do with them? (Let's use "%this" to refer to the variables in question)
+  * movw var, %this
+  * movw a, (%this)
+  * movw (%this), a
+  * addw %this, 1, %this (i.e., in-place increment)
+
+Hey, all of these operations can be done with index registers! So let's replace %4 with X and %5 with Y:
 
     strcpy:
             [prologue here]
