@@ -1,6 +1,10 @@
 ## -mllvm command line option reference
 
-Use `clang -c foo.c -mllvm -help-hidden`. If you have `llc` or `opt` installed, you can pass `-help-hidden` to them instead.
+Want to know what options -mllvm takes? If you have `llc` or `opt` installed, just do `llc -help-hidden` or `opt -help-hidden`. If not, you have to use clang as a workaround:
+
+    clang -c foo.c -mllvm -help-hidden
+
+(clang will complain if you don't specify a file to compile, even though you're not interested in compiling anything.)
 
 ## Checking the output of LLVM passes
 
