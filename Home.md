@@ -20,6 +20,9 @@ Anything in this section is subject to change at any time. If you have an idea, 
 ## User guide
 * [[User guide]]
 
+## Other
+* [[LLVM usage tricks]]
+
 ## Some useful links
 
 Other 65816 compilers:
