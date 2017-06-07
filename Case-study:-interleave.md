@@ -41,36 +41,38 @@ We could eliminate the CPY in the loop by counting downward instead of upward, b
 
 clang's LLVM IR output for the C code should look something like:
 
-    ; Function Attrs: norecurse nounwind
-    define void @interleave(i8* noalias nocapture %out, i8* noalias nocapture readonly %in1, i8* noalias nocapture readonly %in2, i16 %size) local_unnamed_addr #0 {
-    entry:
-      %cmp8 = icmp eq i16 %size, 0
-      br i1 %cmp8, label %for.cond.cleanup, label %for.body.preheader
+```llvm
+; Function Attrs: norecurse nounwind
+define void @interleave(i8* noalias nocapture %out, i8* noalias nocapture readonly %in1, i8* noalias nocapture readonly %in2, i16 %size) local_unnamed_addr #0 {
+entry:
+  %cmp8 = icmp eq i16 %size, 0
+  br i1 %cmp8, label %for.cond.cleanup, label %for.body.preheader
 
-    for.body.preheader:                               ; preds = %entry
-      br label %for.body
+for.body.preheader:                               ; preds = %entry
+  br label %for.body
 
-    for.cond.cleanup.loopexit:                        ; preds = %for.body
-      br label %for.cond.cleanup
+for.cond.cleanup.loopexit:                        ; preds = %for.body
+  br label %for.cond.cleanup
 
-    for.cond.cleanup:                                 ; preds = %for.cond.cleanup.loopexit, %entry
-      ret void
+for.cond.cleanup:                                 ; preds = %for.cond.cleanup.loopexit, %entry
+  ret void
 
-    for.body:                                         ; preds = %for.body.preheader, %for.body
-      %i.010 = phi i16 [ %inc, %for.body ], [ 0, %for.body.preheader ]
-      %out.addr.09 = phi i8* [ %incdec.ptr2, %for.body ], [ %out, %for.body.preheader ]
-      %arrayidx = getelementptr inbounds i8, i8* %in1, i16 %i.010
-      %0 = load i8, i8* %arrayidx, align 1, !tbaa !3
-      %incdec.ptr = getelementptr inbounds i8, i8* %out.addr.09, i16 1
-      store i8 %0, i8* %out.addr.09, align 1, !tbaa !3
-      %arrayidx1 = getelementptr inbounds i8, i8* %in2, i16 %i.010
-      %1 = load i8, i8* %arrayidx1, align 1, !tbaa !3
-      %incdec.ptr2 = getelementptr inbounds i8, i8* %out.addr.09, i16 2
-      store i8 %1, i8* %incdec.ptr, align 1, !tbaa !3
-      %inc = add nuw i16 %i.010, 1
-      %exitcond = icmp eq i16 %inc, %size
-      br i1 %exitcond, label %for.cond.cleanup.loopexit, label %for.body
-    }
+for.body:                                         ; preds = %for.body.preheader, %for.body
+  %i.010 = phi i16 [ %inc, %for.body ], [ 0, %for.body.preheader ]
+  %out.addr.09 = phi i8* [ %incdec.ptr2, %for.body ], [ %out, %for.body.preheader ]
+  %arrayidx = getelementptr inbounds i8, i8* %in1, i16 %i.010
+  %0 = load i8, i8* %arrayidx, align 1, !tbaa !3
+  %incdec.ptr = getelementptr inbounds i8, i8* %out.addr.09, i16 1
+  store i8 %0, i8* %out.addr.09, align 1, !tbaa !3
+  %arrayidx1 = getelementptr inbounds i8, i8* %in2, i16 %i.010
+  %1 = load i8, i8* %arrayidx1, align 1, !tbaa !3
+  %incdec.ptr2 = getelementptr inbounds i8, i8* %out.addr.09, i16 2
+  store i8 %1, i8* %incdec.ptr, align 1, !tbaa !3
+  %inc = add nuw i16 %i.010, 1
+  %exitcond = icmp eq i16 %inc, %size
+  br i1 %exitcond, label %for.cond.cleanup.loopexit, label %for.body
+}
+```
 
 (This is based on its output for ARM, with sizes adjusted to match the 65816's. The LLVM IR produced for x86-64 isn't as suitable.)
 
