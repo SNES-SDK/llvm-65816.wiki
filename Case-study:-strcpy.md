@@ -66,25 +66,26 @@ Here's a hand-written ASM version as something to shoot for:
 
 Now let's compile the C function with clang and look at the LLVM IR output. It produces something like this when you pass in -O3:
 
-    ; Function Attrs: norecurse nounwind uwtable
-    define i8* @strcpy(i8* noalias returned %dest, i8* noalias nocapture readonly %src) local_unnamed_addr #0 {
-    entry:
-      br label %while.cond
+```llvm
+; Function Attrs: norecurse nounwind uwtable
+define i8* @strcpy(i8* noalias returned %dest, i8* noalias nocapture readonly %src) local_unnamed_addr #0 {
+entry:
+  br label %while.cond
 
-    while.cond:                                       ; preds = %while.cond, %entry
-      %src.addr.0 = phi i8* [ %src, %entry ], [ %incdec.ptr, %while.cond ]
-      %p.0 = phi i8* [ %dest, %entry ], [ %incdec.ptr1, %while.cond ]
-      %incdec.ptr = getelementptr inbounds i8, i8* %src.addr.0, i16 1
-      %0 = load i8, i8* %src.addr.0, align 1, !tbaa !2
-      %incdec.ptr1 = getelementptr inbounds i8, i8* %p.0, i16 1
-      store i8 %0, i8* %p.0, align 1, !tbaa !2
-      %cmp = icmp eq i8 %0, 0
-      br i1 %cmp, label %while.end, label %while.cond
+while.cond:                                       ; preds = %while.cond, %entry
+  %src.addr.0 = phi i8* [ %src, %entry ], [ %incdec.ptr, %while.cond ]
+  %p.0 = phi i8* [ %dest, %entry ], [ %incdec.ptr1, %while.cond ]
+  %incdec.ptr = getelementptr inbounds i8, i8* %src.addr.0, i16 1
+  %0 = load i8, i8* %src.addr.0, align 1, !tbaa !2
+  %incdec.ptr1 = getelementptr inbounds i8, i8* %p.0, i16 1
+  store i8 %0, i8* %p.0, align 1, !tbaa !2
+  %cmp = icmp eq i8 %0, 0
+  br i1 %cmp, label %while.end, label %while.cond
 
-    while.end:                                        ; preds = %while.cond
-      ret i8* %dest
-    }
-
+while.end:                                        ; preds = %while.cond
+  ret i8* %dest
+}
+```
 
 Here's what an unoptimized, straight translation would look like:
 
