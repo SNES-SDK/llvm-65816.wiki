@@ -68,3 +68,11 @@ However...
 Doing `foo >> 1` where `foo` is a negative number is problematic. This will round away from zero, whereas `foo/2` will round toward zero. The compiler doesn't know whether you care which way it rounds and will always use a division operation for signed division. In the rare case where you want to divide a potentially negative number by 2 and don't care which way it rounds, you may prefer an explicit shift.
 
 If you must multiply or divide a signed number but you know it can never be negative, cast it to unsigned.
+
+### Registers
+
+The compiler is pretty smart about taking advantage of the index registers. In fact, it's so smart about it that the `register` keyword is, for all intents and purposes, completely ignored. This isn't really our own decision; it's part of the design of clang and LLVM. Nonetheless, even if it were up to us, we'd probably ignore it anyway, simply because the compiler is much more likely to be right about what should be in a register and what shouldn't.
+
+Nonetheless, it may be helpful to think about how the compiler is likely to allocate its registers. Near pointers are often stored in registers. Array indexing always uses an index register, unless the index can be computed at compile time (which requires, among other things, that the index be a constant or an expression that resolves to a constant). The compiler will prefer to use registers for loop counters, but not if both index registers are needed for something else in the body of the loop. The index registers are also often used to do simple operations with 16-bit data while the accumulator is in 8-bit mode, but this behavior is hard to predict and certainly shouldn't be relied on.
+
+As always, when in doubt, consult the compiler's assembly output.
