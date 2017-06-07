@@ -2,13 +2,15 @@ Throughout this example, we're going to assume pointers are near pointers for th
 
 Behold a typical implementation of strcpy:
 
-    char *strcpy(char *restrict dest, const char *restrict src)
-    {
-        char *p = dest;
-        while ((*p++ = *src++) != '\0')
-            ;
-        return dest;
-    }
+```C
+char *strcpy(char *restrict dest, const char *restrict src)
+{
+    char *p = dest;
+    while ((*p++ = *src++) != '\0')
+        ;
+    return dest;
+}
+```
 
 How should it look when compiled? For giggles, let's see how wdc816cc translates the function body (passing in the -SOP flag for best optimization):
 
