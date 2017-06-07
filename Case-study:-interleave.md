@@ -1,17 +1,19 @@
 Let's examine this function (pointers are near, size_t is 16-bit):
 
-    #include <stddef.h>
+```C
+#include <stddef.h>
 
-    void interleave(char *restrict out,
-                    const char *restrict in1,
-                    const char *restrict in2,
-                    size_t size)
-    {
-        for (size_t i = 0; i < size; i++) {
-            *out++ = in1[i];
-            *out++ = in2[i];
-        }
+void interleave(char *restrict out,
+                const char *restrict in1,
+                const char *restrict in2,
+                size_t size)
+{
+    for (size_t i = 0; i < size; i++) {
+        *out++ = in1[i];
+        *out++ = in2[i];
     }
+}
+```
 
 As you can see, all it does is interleave in1 and in2 such that `out == {in1[0], in2[0], in1[1], in2[1], ...}`.
 
