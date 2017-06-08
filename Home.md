@@ -1,6 +1,7 @@
 ## Preliminary stuff
 Anything in this section is subject to change at any time. If you have an idea, just throw it on here.
 
+* [[Memory models]]
 * [[Calling convention]]
 * [[Register allocation]]
 * [[Function pointers]]
