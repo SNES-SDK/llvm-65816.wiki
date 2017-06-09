@@ -12,6 +12,39 @@ Any coding tricks for producing fast code go here.
 * Testing the most or least significant bit of the accumulator is done most efficiently with ASL/LSR, so long as clobbering the accumulator is OK.
   * An if/else-if chain where each condition tests the next bit can be replaced with a series of shifts in this manner. However, such a chain may be hard to detect, and it still clobbers the accumulator.
 
+### Shifting a 32-bit value left by 8
+
+There are of course lots of other operations like this; we're only singling this out as an example.
+
+If we're in 16-bit mode:
+
+```
+lda     var+1                   ; 5 cycles
+sta     var+2                   ; 5 cycles
+lda     var                     ; 5 cycles
+xba                             ; 3 cycles
+and     #$00ff                  ; 3 cycles
+sta     var                     ; 5 cycles
+```
+
+Total: 26 cycles.
+
+If we're in 8-bit mode:
+
+```
+lda     var+2                   ; 4 cycles
+sta     var+3                   ; 4 cycles
+lda     var+1                   ; 4 cycles
+sta     var+2                   ; 4 cycles
+lda     var                     ; 4 cycles
+sta     var+1                   ; 4 cycles
+stz     var                     ; 4 cycles
+```
+
+28 cycles.
+
+If M is set, we only miss one cycle by doing `rep #$20` and doing the 16-bit sequence, so it may be easiest to simply emit that sequence and let the optimizer strip the REP when it's unnecessary. Of course, if the next operation after the shift is 8-bit, then using the 8-bit sequence is 4 cycles faster because we don't have to `sep #$20` after the shift is complete (or more likely we'll emit it but the optimizer will strip it). But perhaps that's something for us to worry about much later.
+
 ### Bit shifting by a variable amount
 
 When we have something like `foo << 2`, we can simply emit the optimal code for shifting the variable by two. But what if we have `foo << bar`?
