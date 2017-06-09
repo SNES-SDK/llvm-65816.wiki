@@ -14,9 +14,17 @@ Memory models are implemented as subtargets. The following are available:
 
 We often use terms like "near pointer" and "far pointer", but what we usually really mean is "pointer to near code/data" and "pointer to far code/data". In other words, the nearness or farness is an attribute of the pointee, not the pointer, even though it's the pointer's size that is affected. (This is similar to the confusion caused by the phrases "const pointer" and "volatile pointer".) You can have a near pointer to far data, for example, or even a far pointer to near data (not that the latter often makes sense).
 
-Due to the potential for confusion, though, we should probably start expunging the terms "near pointer" and "far pointer". Instead, perhaps we should use "small pointer" and "big pointer"; it's intuitive enough that a pointer to near is small and a pointer to far is big.
+Due to the potential for confusion, though, we should probably start expunging the terms "near pointer" and "far pointer". Instead, perhaps we should use "small pointer" and "big pointer"; it's intuitive enough that a pointer to near is small and a pointer to far is big. This only applies when talking about them outside of code; the programmer would still write, e.g., `far char *foo`, which we describe in words as "a big pointer to char" or "a pointer to a far char", but not a "far pointer to char".
 
-Small pointers can be promoted to big pointers without casting. Big pointers can never be demoted to small pointers without casting.
+Small pointers can be promoted to big pointers without casting. Big pointers can never be demoted to small pointers without casting. However, casting is only necessary when the referent is near. It is OK to store a far int in a near int without a cast, or to store a `char *far foo` to a `char *near`. This behavior is much like `const` and `volatile`.
+
+Unlike `const` and `volatile`, it makes no sense to declare something as near or far if it is a parameter or non-static local:
+  * Wrong: int foo(far int bar);
+  * Wrong: int foo(int *far bar);
+  * Wrong: int foo(int *near bar);
+  * OK: int foo(far int *bar);
+
+We should probably raise an error for the first three, because the programmer is obviously confused if he has written such a thing.
 
 ### Mixing pointers
 
