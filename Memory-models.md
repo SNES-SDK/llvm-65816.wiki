@@ -16,6 +16,8 @@ We often use terms like "near pointer" and "far pointer", but what we usually re
 
 Due to the potential for confusion, though, we should probably start expunging the terms "near pointer" and "far pointer". Instead, perhaps we should use "small pointer" and "big pointer"; it's intuitive enough that a pointer to near is small and a pointer to far is big.
 
+Small pointers can be promoted to big pointers without casting. Big pointers can never be demoted to small pointers without casting.
+
 ### Mixing pointers
 
 Future versions of the compiler will allow near and far pointers to be used in the same program, at which time the memory models will only specify defaults. Allowing this will probably require extensive modification to clang and LLVM, since LLVM is currently designed to assume that one i8 is like any other. We may have to introduce new data types such as fari8.
