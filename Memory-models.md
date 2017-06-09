@@ -1,0 +1,25 @@
+## Subtargets
+
+Memory models are implemented as subtargets. The following are available:
+  * Small: near code, near data
+  * Medium: far code, near data
+  * Compact: near code, far data
+  * Large: far code, far data
+
+(These are the same models as used by WDC's compiler, and quite similar to 16-bit x86 memory models.)
+
+## Near vs. far
+
+"Near" code and data reside in the same bank and "far" code and data may or may not reside in a different bank.
+
+We often use terms like "near pointer" and "far pointer", but what we usually really mean is "pointer to near code/data" and "pointer to far code/data". In other words, the nearness or farness is an attribute of the pointee, not the pointer, even though it's the pointer's size that is affected. (This is similar to the confusion caused by the phrases "const pointer" and "volatile pointer".) You can have a near pointer to far data, for example, or even a far pointer to near data (not that the latter often makes sense).
+
+### Mixing pointers
+
+Future versions of the compiler will allow near and far pointers to be used in the same program, at which time the memory models will only specify defaults. Allowing this will probably require extensive modification to clang and LLVM, since LLVM is currently designed to assume that one i8 is like any other. We may have to introduce new data types such as fari8.
+
+A function must always be near or always far. You cannot have a function that is sometimes near and sometimes far, because they require different calling conventions. A variable, however, is free to be near or far depending on where the function using it resides.
+
+A module-local function could be compiled as near even if the memory model specifies otherwise. This is possible when:
+  * All the calls are from the same section as the function. (Code sections can never cross bank boundaries; the 65816 doesn't support it because PC will wrap around to the beginning of the bank.)
+  * The address of the function is never taken.
