@@ -1,5 +1,11 @@
 Stuff that we don't want to forget to eventually tell the programmers who use our compiler!
 
+## Memory models
+
+For now, see [[Memory models]].
+
+Of note is that we strongly recommend that data banks and program banks be kept entirely separate, contrary to the convention sometimes encountered in ASM programming of setting the DB and PB registers to the same bank. It may be slightly less intuitive at first, but you will probably be much happier with it once you're used to it. Of course, if your .data, .bss, .text, and .rodata sections and your stack will all fit into the same bank, then by all means put them there. But it's certainly nice to be able to have up to an entire 64 KB bank devoted entirely to code.
+
 ## Safety
 
 ### Ensure null pointers never point to valid memory
@@ -26,6 +32,16 @@ Some typical undefined behaviors to avoid:
   * Dereferencing a null pointer, even if it's a read and not a write
   * Using the value of an uninitialized local variable
   * Incrementing or decrementing a pointer past the beginning or end of an array (unless it's pointing to the first byte past the end), even if the pointer is never dereferenced afterward
+
+## SNES considerations
+
+This section is only relevant to SNES programming. Those programming the Apple IIGS or embedded systems need not bother with this section.
+
+### LoROM or HiROM?
+
+You may be wondering whether the our devkit is designed to work with LoROM or HiROM. The answer is, it can work quite easily with either, but we feel there is no reason whatsoever to use LoROM unless you want to cannibalize an existing LoROM cartridge to run your game, a practice we do not support. Thus, our crt0 and linker scripts are designed to work with HiROM.
+
+If you want to use LoROM, and it's not because you only have LoROM boards, you are almost certainly making a mistake.
 
 ## Optimization
 
