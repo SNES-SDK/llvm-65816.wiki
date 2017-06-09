@@ -37,10 +37,10 @@ A caveat: obviously, a symbol used in inline ASM will have to be the exact type 
 I (Kef) originally thought the DB register should always be set to match the PB register. But does that make any sense? Code is almost never going to be read as data. So perhaps we should do what wdc816cc does: the compiler doesn't know nor care about the DB register. It's the responsibility of crt0 and the linker script to set it to an appropriate value. The programmer might change it using inline ASM (or perhaps equivalent compiler intrinsics), but this requires some careful and tedious manual management.
 
 This means that stuff such as jump tables and string literals should be stored in the .rodata section and not the .text section. For example, an SNES game might use this scheme for bank 80:
-  * 0000-1fff: .data, .bss, stack
-  * 2000-7fff: hardware regs/reserved
-  * 8000-ffa3: .rodata
-  * ffa4-ffaf: interrupt handler stubs (they JML to the real handlers, or just RTI or crash)
-  * ffb0-ffff: ROM header and interrupt vector
+  * 0000-1FFF: .data, .bss, stack
+  * 2000-7FFF: hardware regs/reserved
+  * 8000-FFA3: .rodata
+  * FFA4-FFAF: interrupt handler stubs (they JML to the real handlers, or just RTI or crash)
+  * FFB0-FFFF: ROM header and interrupt vector
 
 Thus .data and .rodata share the same bank even though one is in RAM and the other is in ROM. The .text segment would likely be put in bank C1.
