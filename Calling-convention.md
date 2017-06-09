@@ -3,20 +3,19 @@ Functions are free to clobber X and Y.
 On function entry:
   * (FastROM ISR only) JML to the next instruction.
   * Clear the M and X flag (set full 16-bit mode), since this will be necessary for the SP decrement, and, in ISRs, the register pushes.
-  * (ISR only) Push the A, X, Y, and DB registers. Pushes can be omitted for registers not used in the function if there are no function calls. Pushing DB can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
+  * (ISR only) Push the A, X, and Y registers. Pushes can be omitted for registers not used in the function if there are no function calls.
   * Push DP
   * TSC, TAX (puts stack pointer in A and X)
   * Decrement A by the size necessary to hold the stack frame
   * TCS, TCD (puts new stack pointer in SP and DP)
   * Push X (old stack pointer)
-  * (farcall/ISR only) Set DB to PB. Can be omitted if no 16-bit absolute addressing is used *and* no near calls are made.
 
 On function exit:
   * Clear X flag if for some reason it might not be clear
   * Pop X (old stack pointer)
   * TXS
   * Pop DP
-  * (ISR only) The M and X flags are cleared and the DB, Y, X, and A registers are popped as necessary.
+  * (ISR only) The M and X flags are cleared and the Y, X, and A registers are popped as necessary.
   * Return using RTS for nearcall, RTL for farcall, RTI for ISR
 
 Return value:
@@ -33,7 +32,6 @@ Return value:
 Caller:
   * Push arguments on the stack, right to left
   * Call the function using JSR for nearcall and JSL for farcall
-  * (farcall only) Set DB to PB (can be omitted if caller is farcall and uses no 16-bit addressing before RTL)
 
 Initially we will only implement farcall, since nearcall is essentially an optimization.
 
