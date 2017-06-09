@@ -2,3 +2,4 @@
 * We may want chars to be unsigned by default, as is allowed by the standard, simply because they are faster than signed chars.
 * Negative array indices are allowed by the C standard. Thus foo[c] where c is a signed char must use sign extension. (WDC's compiler has an option to pretend array indices cannot be negative unless they're constant literals.)
 * If clang crashes, it tells you to submit a bug report to the LLVM project. We'll need to adjust the URLs to point to us instead.
+* We may want our default crt0 and linker scripts for SNES to put the stack at the beginning of RAM, not the end. That way, stack overflows will be immediately obvious instead of scribbling over random variables. In fact, an emulator can easily be set up to issue a warning or even break into the debugger if a stack push occurs in ROM space.
