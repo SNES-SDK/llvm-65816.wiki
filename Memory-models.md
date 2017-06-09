@@ -18,8 +18,21 @@ We often use terms like "near pointer" and "far pointer", but what we usually re
 
 Future versions of the compiler will allow near and far pointers to be used in the same program, at which time the memory models will only specify defaults. Allowing this will probably require extensive modification to clang and LLVM, since LLVM is currently designed to assume that one i8 is like any other. We may have to introduce new data types such as fari8.
 
-A function must always be near or always far. You cannot have a function that is sometimes near and sometimes far, because they require different calling conventions. A variable, however, is free to be near or far depending on where the function using it resides.
+A function must always be near or always far. You cannot have a function that is sometimes near and sometimes far, because they require different calling conventions. A variable, however, is free to be considered near in some modules and far in others, which can be useful if the program modifies the DB register.
 
 A module-local function could be compiled as near even if the memory model specifies otherwise. This is possible when:
   * All the calls are from the same section as the function. (Code sections can never cross bank boundaries; the 65816 doesn't support it because PC will wrap around to the beginning of the bank.)
   * The address of the function is never taken.
+
+## The DB register
+
+I (Kef) originally thought the DB register should always be set to match the PB register. But does that really make any sense? Code is almost never going to be read as data. So perhaps we should do what wdc816cc does: the compiler doesn't know nor care about the DB register. It's the responsibility of crt0 and the linker script to set it to an appropriate value. The programmer might change it using inline ASM (or perhaps equivalent compiler intrinsics), but this requires some careful and tedious manual management.
+
+This means that stuff such as jump tables and string literals should be stored in the .rodata section and not the .text section. For example, an SNES game might use this scheme for bank 80:
+  * 0000-1fff: .data
+  * 2000-7fff: hardware regs/reserved
+  * 8000-ffa3: .rodata
+  * ffa4-ffaf: interrupt handler stubs (they JML to the real handlers, or just RTI or crash)
+  * ffb0-ffff: ROM header and interrupt vector
+
+Thus .data and .rodata share the same bank even though one is in RAM and the other is in ROM. The .text segment would likely be put in bank C0.
