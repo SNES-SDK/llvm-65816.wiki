@@ -92,3 +92,11 @@ The compiler is pretty smart about taking advantage of the index registers. In f
 Nonetheless, it may be helpful to think about how the compiler is likely to allocate its registers. Near pointers are often stored in registers. Array indexing always uses an index register, unless the index can be computed at compile time (which requires, among other things, that the index be a constant or an expression that resolves to a constant). The compiler will prefer to use registers for loop counters, but not if both index registers are needed for something else in the body of the loop. The index registers are also often used to do simple operations with 16-bit data while the accumulator is in 8-bit mode, but this behavior is hard to predict and certainly shouldn't be relied on.
 
 As always, when in doubt, consult the compiler's assembly output.
+
+## Expansion chips
+
+There are no particular plans at the moment to support any of the SNES's expansion coprocessors, except the SA-1 is supported by default since it's just a faster 65816. Future versions of the compiler might be able to take advantage of the SA-1's multiplication and division registers, but inline functions to use them can already be written.
+
+No special compiler support is needed to support the DSP1, since its functions can be accessed via registers. However, future versions of the compiler might be able to take advantage of its math functions.
+
+Before we consider support for the Super FX, we would first like there to be a way to make new Super FX chips. We do not want to see existing Super FX games cannibalized to produce new Super FX cartridges.
