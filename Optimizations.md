@@ -1,5 +1,18 @@
 Any coding tricks for producing fast code go here.
 
+## Flag and register tracking
+
+Flag tracking keeps track of the state of the M and C flags. At any point, the state of each flags is set, clear, or undefined.
+
+The M flag is by far the most important one to track, because every instruction that use of the accumulator requires the accumulator to be a set size. Thus, we emit a SEP or REP instruction before every accumulator operation, which this optimization pass is intended to strip if it's redundant.
+
+C flag optimization is not nearly as important, but still beneficial. We know, for example, that if a block can be reached only by a BCC instruction, that the carry flag will be clear. Thus, we can use ADC without having to use CLC first. Likewise, if it can be reached only by a BCS instruction, then we can add 45 by using `ADC #44` instead of `CLC; ADC #45`.
+
+Tracking the N and Z flags might not be necessary, because the only use would be to optimize away comparison instructions, which might be handled by other means.
+
+Register tracking means we remember what's held in each register. For example, we can remove an `LDA foo` statement if foo is already in A, or replace it with `TXA` if foo is not in A but it is in X.
+
+
 ## Bitwise operations
 
 * XBA can be used to shift or rotate by 8 bits.
