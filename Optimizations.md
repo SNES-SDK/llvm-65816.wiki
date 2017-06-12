@@ -2,7 +2,7 @@ Any coding tricks for producing fast code go here.
 
 ## Flag and register tracking
 
-Flag tracking keeps track of the state of the M and C flags. At any point, the state of each flags is set, clear, or undefined.
+Flag tracking keeps track of the state of the M and C flags. At any point, the state of each flag is set, clear, or undefined.
 
 The M flag is by far the most important one to track, because every instruction that use of the accumulator requires the accumulator to be a set size. Thus, we emit a SEP or REP instruction before every accumulator operation, which this optimization pass is intended to strip if it's redundant.
 
