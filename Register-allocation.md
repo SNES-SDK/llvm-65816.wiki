@@ -32,3 +32,7 @@ Naturally, these uses sometimes conflict with one another. For example, you can'
 Sometimes these conflicts can be resolved by simply generating the code both ways and picking the one that uses fewer CPU cycles.
 
 Register X and register Y have different uses. But Y is more useful, which means X should be used as much as possible for things that don't need Y's extra capabilities.
+
+## Cycle counting
+
+The biggest argument for writing our own register allocator is we know the exact cycle counts of our target hardware. Even though optimization is not complete at the register allocation stage, we still know, for example, that transferring a value from one register to another takes two clock cycles, and transferring a 16-bit value to or from an unaligned direct page takes five cycles.
