@@ -89,39 +89,41 @@ while.end:                                        ; preds = %while.cond
 
 Here's what an unoptimized, straight translation would look like:
 
-    strcpy:
-            [prologue here]
+```
+strcpy:
+        [prologue here]
 
-            sep     #$20
-            ldx     %src
-            stx     %src.addr.0
-            ldx     %dest
-            stx     %p.0
-    while.cond:
-            ldx     %src.addr.0
-            inx
-            stx     %incdec.ptr
-            lda     (%src.addr.0)
-            sta     %0
-            ldx     %p.0
-            inx
-            stx     %incdec.ptr1
-            lda     %0
-            sta     (%p.0)
+        sep     #$20
+        ldx     %src
+        stx     %src.addr.0
+        ldx     %dest
+        stx     %p.0
+while.cond:
+        ldx     %src.addr.0
+        inx
+        stx     %incdec.ptr
+        lda     (%src.addr.0)
+        sta     %0
+        ldx     %p.0
+        inx
+        stx     %incdec.ptr1
+        lda     %0
+        sta     (%p.0)
 
-            ; set up phi node for next iteration of loop
-            ldx     %incdec.ptr
-            stx     %src.addr.0
-            ldx     %incdec.ptr1
-            stx     %p.0
+        ; set up phi node for next iteration of loop
+        ldx     %incdec.ptr
+        stx     %src.addr.0
+        ldx     %incdec.ptr1
+        stx     %p.0
 
-            lda     %0
-            bne     while.cond
+        lda     %0
+        bne     while.cond
 
-            rep     #$20
-            lda     %dest
-            [epilogue here]
-            rts
+        rep     #$20
+        lda     %dest
+        [epilogue here]
+        rts
+```
 
 Quite an abomination compared to our hand-written version, isn't it? (Also, I lied about it being a straight translation: we've charitably already optimized use of the M flag.) How can we optimize this mess??
 
