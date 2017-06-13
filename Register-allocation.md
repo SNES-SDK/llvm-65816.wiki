@@ -35,4 +35,4 @@ Register X and register Y have different uses. But Y is more useful, which means
 
 ## Cycle counting
 
-The biggest argument for writing our own register allocator is we know the exact cycle counts of our target hardware. Even though optimization is not complete at the register allocation stage, we still know, for example, that transferring a value from one register to another takes two clock cycles, and transferring a 16-bit value to or from an unaligned direct page takes five cycles.
+The biggest argument for writing our own register allocator is we know the exact cycle counts of our target hardware. Even though optimization is not complete at the register allocation stage, we still know that transferring a value from one register to another takes two clock cycles, and transferring a 16-bit value to or from an unaligned direct page takes five cycles, etc.
