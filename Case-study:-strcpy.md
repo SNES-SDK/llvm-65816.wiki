@@ -126,10 +126,12 @@ Here's what an unoptimized, straight translation would look like:
 Quite an abomination compared to our hand-written version, isn't it? (Also, I lied about it being a straight translation: we've charitably already optimized use of the M flag.) How can we optimize this mess??
 
 
-What if we start with a "lower intermediate" representation instead?
+What if we start with a "lower intermediate" representation instead? Let's call this "high-level ASM".
 
-movb = move byte; movw = move word; destination operands are rightmost
-
+Quick and dirty syntax:
+  * movb = move byte
+  * movw = move word
+  * destination operands are rightmost
 
     strcpy:
             [prologue here]
