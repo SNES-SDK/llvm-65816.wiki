@@ -54,3 +54,7 @@ This means that stuff such as jump tables and string literals should be stored i
   * FFB0-FFFF: ROM header and interrupt vector
 
 Thus .data and .rodata share the same bank even though one is in RAM and the other is in ROM. The .text segment would likely be put in bank C1.
+
+## size_t and ptrdiff_t
+
+There is the matter of whether data can cross bank boundaries. If not, then logically no array or structure can be larger than 64 KB, allowing size_t and ptrdiff_t to be 16-bit. If so, then they would have to be 32-bit (but the difference of two near pointers could still be 16-bit). I think the thing to do here might be to provide a command line option.
