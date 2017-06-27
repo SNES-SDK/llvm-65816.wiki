@@ -47,3 +47,4 @@ Candidate libc implementations:
 
 Miscellaneous:
 * [godbolt](https://godbolt.org/) can be a quick way to check the LLVM IR output of C and Rust code. (Choose a clang compiler and pass in the `-emit-llvm` flag.) It'll be for the wrong architecture, but probably still pretty close.
+* The book [Hacker's Delight](http://www.hackersdelight.org/) may contain some useful optimization tricks
