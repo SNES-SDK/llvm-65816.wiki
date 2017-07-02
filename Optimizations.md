@@ -209,7 +209,7 @@ Incidentally, if the pointers are near pointers instead of far pointers, nothing
 
 ## Fixing increment/decrements after instcombine
 
-LLVM's instcombine pass removes increments and decrements. For example, this code:
+LLVM's instcombine pass coalesces increments and decrements. For example, this code:
 
 ```C
 foo(bar++);
