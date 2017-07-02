@@ -207,6 +207,39 @@ Incidentally, if the pointers are near pointers instead of far pointers, nothing
             bne @loop
 
 
+## Fixing increment/decrements after instcombine
+
+LLVM's instcombine pass removes increments and decrements. For example, this code:
+
+```C
+foo(bar++);
+foo(bar++);
+foo(bar);
+```
+
+Compiles as if it were written like this:
+
+```C
+foo(bar);
+foo(bar+1);
+foo(bar+2);
+```
+
+In LLVM IR, it looks like this:
+
+```
+%2 = add i16 %0, 1
+tail call void @foo(unsigned short)(i16 zeroext %0)
+%3 = add i16 %0, 2
+tail call void @foo(unsigned short)(i16 zeroext %2)
+tail call void @foo(unsigned short)(i16 zeroext %3)
+```
+
+This is obviously very bad on 65816, so we need to add another pass to undo this. On the upside, this also means that the second version will automatically be optimized into the first version.
+
+Note that this happens whether the incremented object is a scalar value or a pointer, meaning that we need to handle `add`, `sub`, and `getelementptr`.
+
+
 ## Direct page alignment
 
 The direct page is faster when aligned to a 256-byte boundary, so we could have a compiler switch to always increment/decrement the stack by 256.
